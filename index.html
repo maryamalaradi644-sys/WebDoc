@@ -34,7 +34,9 @@
             flex-direction: column;
         }
 
-        /* Portal switcher bar */
+        
+
+        /* port swtich (the one to switch between patient - doctor portals) */
         .portal-switcher-bar {
             background-color: var(--navy-dark);
             color: #ffffff;
@@ -60,10 +62,11 @@
             box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4);
         }
 
+       
         .app-header {
             background-color: #ffffff;
             border-bottom: 1px solid var(--border-color);
-            padding: 0.75rem 1rem;
+            padding: 0.75rem 1.5rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -84,14 +87,13 @@
             align-items: center;
             justify-content: center;
             font-size: 1.15rem;
-            flex-shrink: 0;
         }
 
-        /* Sidebar and Layout */
+        /* started here by the Sidebar and Layout codes */
         .app-container {
             display: flex;
             flex: 1;
-            position: relative;
+            overflow: hidden;
         }
 
         .sidebar {
@@ -102,23 +104,17 @@
             flex-direction: column;
             padding: 1.25rem 0.85rem;
             flex-shrink: 0;
-        }
 
-        .sidebar.sidebar-closed {
-            display: none !important;
-        }
+            @media (max-width: 768px) {
+                .app-container {
+                    flex-direction: column;
+                }
 
-        @media (max-width: 768px) {
-            .app-container {
-                flex-direction: column;
-            }
-
-            .sidebar {
-                width: 100%;
-                border-right: none;
-                border-bottom: 1px solid var(--border-color);
-                position: relative;
-                z-index: 40;
+                .sidebar {
+                    width: 100%;
+                    border-right: none;
+                    border-bottom: 1px solid var(--border-color);
+                }
             }
         }
 
@@ -147,16 +143,11 @@
             padding: 1.5rem 2rem;
         }
 
-        @media (max-width: 768px) {
-            .main-content {
-                padding: 1rem;
-            }
-        }
-
         .content-tab { display: none; animation: fadeIn 0.2s ease-in-out; }
         .content-tab.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+       
         .status-pill {
             display: inline-block; padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700;
         }
@@ -165,11 +156,12 @@
         .status-active { background-color: #dbeafe; color: #1e40af; }
         .status-rejected { background-color: #fee2e2; color: #991b1b; }
 
+  
         .card {
             background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.25rem;
+            border:1px solid var(--border-color);
+            border-radius:12px;
+            padding:1.25rem;
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
@@ -179,15 +171,16 @@
             border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease;
         }
         .btn-primary { background-color: var(--primary-color); color: #ffffff; }
-        .btn-primary:hover { background-color: var(--primary-hover); }
+        .btn-primary:hover {background-color: var(--primary-hover); }
         .btn-outline { background-color: #ffffff; border-color: var(--border-color); color: var(--navy-dark); }
         .btn-outline:hover { background-color: #f8fafc; border-color: #cbd5e1; }
-        .btn-teal { background-color: #0d9488; color: #ffffff; }
+        .btn-teal {background-color: #0d9488; color: #ffffff; }
         .btn-teal:hover { background-color: #0f766e; }
         .btn-danger { background-color: var(--accent-red); color: #ffffff; }
         .btn-danger:hover { background-color: #dc2626; }
         .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.78rem; }
 
+      
         .chat-workspace {
             background-color: #ffffff;
             border: 1px solid var(--border-color);
@@ -198,15 +191,8 @@
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
             overflow: hidden;
         }
-        @media (max-width: 768px) {
-            .chat-workspace {
-                grid-template-columns: 1fr;
-                height: auto;
-                min-height: 540px;
-            }
-        }
         .chat-messages-container {
-            flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; background-color: #fafbfc; min-height: 300px;
+            flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; background-color: #fafbfc;
         }
         .message-row { display: flex; flex-direction: column; max-width: 75%; }
         .message-row.self-msg { align-self: flex-end; align-items: flex-end; }
@@ -237,86 +223,104 @@
         .modal-window {
             background-color: #ffffff; width: 90%; max-width: 520px; border-radius: 16px; padding: 1.75rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
         }
+
+
+     
+
+
+
+
+
     </style>
 </head>
 <body>
 
+ 
     <div class="portal-switcher-bar">
         <div class="flex items-center gap-3">
             <span class="font-bold tracking-wide text-teal-400">WebDoc</span>
-            <span class="text-xs bg-slate-800 px-2 py-0.5 rounded text-slate-300 hidden sm:inline">Standalone Dual Application Architecture</span>
+            <span class="text-xs bg-slate-800 px-2 py-0.5 rounded text-slate-300">Standalone Dual Application Architecture</span>
         </div>
 
         <div class="flex items-center gap-2">
             <span class="text-slate-400 text-xs hidden md:inline">Select Standalone Application Viewport:</span>
-            <button type="button" id="switchPortalPatientBtn" class="portal-tab-btn active" onclick="switchPortal('patient')">
+            <button id="switchPortalPatientBtn" class="portal-tab-btn active" onclick="switchPortal('patient')">
                 Patient Portal
             </button>
-            <button type="button" id="switchPortalDoctorBtn" class="portal-tab-btn" onclick="switchPortal('doctor')">
+            <button id="switchPortalDoctorBtn" class="portal-tab-btn" onclick="switchPortal('doctor')">
                 Doctor Portal
             </button>
         </div>
     </div>
 
+ 
     <header class="app-header">
-        <div class="flex items-center gap-3 min-w-0">
-            <!-- Toggle button placed OUTSIDE the clickable logo wrapper so taps never bubble -->
-            <button type="button" id="sidebarToggleBtn" onclick="toggleSidebar(event)" class="hidden shrink-0 p-2 rounded-lg border border-slate-300 bg-white text-slate-800 active:bg-slate-100" style="touch-action: manipulation;" title="Toggle Menu" aria-label="Toggle Menu">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-            </button>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetToCurrentPortalDash()">
 
-            <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="resetToCurrentPortalDash()">
+                <button id="sidebarToggleBtn" onclick="toggleSidebar()" class="hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100" title="Toggle Menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+
                 <div class="logo-icon">WD</div>
-                <div class="min-w-0">
-                    <h1 class="font-bold text-slate-900 leading-tight text-sm sm:text-lg truncate" id="appPortalHeaderTitle">WebDoc Patient Portal</h1>
-                    <span class="text-xs text-slate-500 hidden sm:block" id="appPortalHeaderSub">Clinical Telehealth & AI Summary System</span>
+                <div>
+                    <h1 class="font-bold text-slate-900 leading-tight text-lg" id="appPortalHeaderTitle">WebDoc Patient Portal</h1>
+                    <span class="text-xs text-slate-500" id="appPortalHeaderSub">Clinical Telehealth & AI Summary System</span>
                 </div>
             </div>
-
-            <div class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 border border-slate-200 rounded-full text-xs font-semibold text-slate-700">
+            <div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 border border-slate-200 rounded-full text-xs font-semibold text-slate-700">
                 <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
                 <span>AES-256-GCM | SHA-256 Secured</span>
             </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-            <div id="headerAuthStatus" class="flex items-center gap-2"></div>
+        
+        <div class="flex items-center gap-3">
+            <div id="headerAuthStatus" class="flex items-center gap-2">
+              
+            </div>
 
-            <button type="button" class="flex items-center gap-1.5 bg-red-50 text-red-600 border border-red-200 hover:bg-red-600 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0" onclick="triggerEmergencyModal()">
+            <button class="flex items-center gap-1.5 bg-red-50 text-red-600 border border-red-200 hover:bg-red-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all" onclick="triggerEmergencyModal()">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                 <span>SOS 997</span>
             </button>
         </div>
     </header>
 
+
     <div class="app-container">
 
-        <aside class="sidebar sidebar-closed" id="appSidebar">
-            <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl mb-5" id="sidebarProfileCard"></div>
+      
+        <aside class="sidebar hidden" id="appSidebar">
+
+            <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl mb-5" id="sidebarProfileCard">
+
+            </div>
 
             <nav class="flex flex-col gap-1 flex-1">
-                <button type="button" class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard', true)">
+                <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
                     <span>Dashboard</span>
                 </button>
 
-                <button type="button" class="nav-item" data-tab="appointments" onclick="switchTab('appointments', true)">
+                <button class="nav-item" data-tab="appointments" onclick="switchTab('appointments')">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                     <span id="navAppointmentsLabel">Sessions & Requests</span>
                     <span class="ml-auto bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full" id="sessionBadgeCount">0</span>
                 </button>
 
-                <button type="button" class="nav-item" data-tab="reports" onclick="switchTab('reports', true)">
+                <button class="nav-item" data-tab="reports" onclick="switchTab('reports')">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
                     <span>Medical Reports</span>
+
                 </button>
 
-                <button type="button" class="nav-item" data-tab="chat" onclick="switchTab('chat', true)">
+                <button class="nav-item" data-tab="chat" onclick="switchTab('chat')">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                     <span>Chat Session</span>
                 </button>
 
-                <button type="button" class="nav-item" data-tab="directory" onclick="switchTab('directory', true)">
+                <button class="nav-item" data-tab="directory" onclick="switchTab('directory')">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
                     <span id="navDirectoryLabel">Physician Directory</span>
                 </button>
@@ -330,11 +334,13 @@
             </div>
         </aside>
 
+
+       
         <main class="main-content">
 
-            <!-- Login view -->
-            <div id="loginView">
-                <div class="max-w-md mx-auto my-8 card p-6 sm:p-8 border-teal-200 shadow-xl">
+            <!-- Loginin view (shwon when loged out) -->
+            <div id="loginView" class="hidden">
+                <div class="max-w-md mx-auto my-12 card p-8 border-teal-200 shadow-xl">
                     <div class="text-center mb-6">
                         <div class="w-14 h-14 bg-teal-600 text-white font-black text-2xl rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg shadow-teal-600/30">WD</div>
                         <h2 class="text-2xl font-bold text-slate-900" id="loginPortalTitle">Patient Telehealth Sign In</h2>
@@ -355,28 +361,37 @@
                         <button type="submit" class="w-full btn btn-primary py-2.5 font-bold shadow-md">Sign In to WebDoc</button>
                     </form>
 
+                    <!-- i added the demo logins for easier access when explaining instead of writing each password and email for each patient and doctor  -->
                     <div class="mt-8 pt-6 border-t border-slate-200">
                         <span class="block text-xs font-bold text-slate-500 mb-3 text-center uppercase tracking-wider">Demo Sign In:</span>
-                        <div class="grid grid-cols-2 gap-2" id="quickDemoLoginsContainer"></div>
+                        <div class="grid grid-cols-2 gap-2" id="quickDemoLoginsContainer">
+                            
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Portal tabs -->
-            <div id="authenticatedAppViews" class="hidden">
 
-                <!-- DASHBOARD -->
+            <!-- POtrtal tabs -->
+            <div id="authenticatedAppViews">
+                
+                <!-- botton one : DASHBOARD  -->
                 <section id="tab-dashboard" class="content-tab active">
                     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                         <div>
+
                             <h2 class="text-2xl font-bold text-slate-900" id="dashWelcomeHeading">Welcome</h2>
+
                             <p class="text-sm text-slate-500 mt-0.5" id="dashSubHeading">Telehealth portal active.</p>
                         </div>
 
                         <div class="flex items-center gap-3">
-                            <button type="button" class="btn btn-outline" onclick="switchTab('reports')">Inspect Medical Reports</button>
-                            <button type="button" class="btn btn-primary" id="dashActionBtn" onclick="openSessionBookingModal()">Request Consultation</button>
+
+                            <button class="btn btn-outline" onclick="switchTab('reports')">Inspect Medical Reports</button>
+                            <button class="btn btn-primary" id="dashActionBtn" onclick="openSessionBookingModal()">Request Consultation</button>
                         </div>
+
+
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
@@ -386,26 +401,32 @@
                             </div>
                             <div>
                                 <span class="text-xs font-medium text-slate-500 block">Next Scheduled Session</span>
+
                                 <h4 class="font-bold text-slate-900 text-sm mt-0.5" id="statNextSession">None Scheduled</h4>
+
                                 <p class="text-xs text-slate-500" id="statNextSessionSub">Check requests tab</p>
                             </div>
                         </div>
 
                         <div class="card flex items-start gap-4">
                             <div class="w-11 h-11 bg-blue-100 text-blue-800 rounded-xl flex items-center justify-center shrink-0 font-bold">
-                                🗐
+                                🗐 <!--i used https://emojidb.org/document-emojis to find this symbol-->
                             </div>
+
+
                             <div>
                                 <span class="text-xs font-medium text-slate-500 block">Accessible Clinical Reports</span>
                                 <h4 class="font-bold text-slate-900 text-sm mt-0.5" id="statReportCount">0 Reports</h4>
                                 <p class="text-xs text-slate-500" id="statReportCountSub">Filtered by permissions</p>
                             </div>
+
                         </div>
 
                         <div class="card flex items-start gap-4">
                             <div class="w-11 h-11 bg-amber-100 text-amber-800 rounded-xl flex items-center justify-center shrink-0 font-bold">
                                 • • •
                             </div>
+
                             <div>
                                 <span class="text-xs font-medium text-slate-500 block">Pending Session Requests</span>
                                 <h4 class="font-bold text-slate-900 text-sm mt-0.5" id="statPendingRequests">0 Pending</h4>
@@ -420,18 +441,24 @@
                             <div>
                                 <span class="text-xs font-medium text-slate-500 block">AI Gemini Summarizer</span>
                                 <h4 class="font-bold text-slate-900 text-sm mt-0.5">Live API Enabled</h4>
-                                <p class="text-xs text-slate-500">gemini-2.5-flash</p>
+                                <p class="text-xs text-slate-500">`gemini-2.5-flash`</p>
                             </div>
                         </div>
                     </div>
 
+
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+
                         <div class="lg:col-span-2 card">
+
                             <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
                                 <h3 class="font-bold text-slate-900">Recent Session Requests & Scheduled Consultations</h3>
-                                <button type="button" class="text-xs font-bold text-teal-600 hover:underline" onclick="switchTab('appointments')">View All</button>
+                                <button class="text-xs font-bold text-teal-600 hover:underline" onclick="switchTab('appointments')">View All</button>
                             </div>
-                            <div id="dashSessionsPreview" class="space-y-3"></div>
+                            <div id="dashSessionsPreview" class="space-y-3">
+                               
+                            </div>
                         </div>
 
                         <div class="card">
@@ -439,49 +466,64 @@
                                 <h3 class="font-bold text-slate-900" id="dashSnapshotTitle">Clinical Profile</h3>
                                 <span class="status-pill status-active" id="dashSnapshotTag">Active</span>
                             </div>
-                            <div class="space-y-3 text-xs text-slate-700 mb-6" id="dashClinicalProfileSnapshot"></div>
+                            <div class="space-y-3 text-xs text-slate-700 mb-6" id="dashClinicalProfileSnapshot">
+                              
+                            </div>
                             <div class="pt-4 border-t border-slate-200">
-                                <button type="button" class="w-full btn btn-sm btn-teal" onclick="switchTab('reports')">Run "Gemini" AI Report Summary</button>
+                                <button class="w-full btn btn-sm btn-teal" onclick="switchTab('reports')">Run "Gemini" AI Report Summary</button> <!-- i used gemini ai to add the ai summuizer and got the api key from gemini-->
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- SESSION REQUESTS AND APPOINTMENTS -->
+
+                <!--  button two : session reguest and appointments   -->
+
                 <section id="tab-appointments" class="content-tab">
                     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                         <div>
                             <h2 class="text-2xl font-bold text-slate-900" id="sessionPageTitle">Session Requests & Appointments</h2>
                             <p class="text-sm text-slate-500 mt-0.5" id="sessionPageSub">Doctors send session requests; Patients accept or reject them.</p>
                         </div>
-                        <button type="button" class="btn btn-primary" id="btnRequestNewSession" onclick="openSessionBookingModal()">+ New Session Request</button>
+                        <button class="btn btn-primary" id="btnRequestNewSession" onclick="openSessionBookingModal()">+ New Session Request</button>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="sessionsGridContainer"></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="sessionsGridContainer">
+                      
+                    </div>
                 </section>
 
-                <!-- MEDICAL REPORTS AND AI SUMMARY -->
+
+                <!-- button three: medicial reports and live ai summary   --> 
+                
                 <section id="tab-reports" class="content-tab">
                     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                         <div>
+
                             <h2 class="text-2xl font-bold text-slate-900" id="reportsPageTitle">Medical Reports & AI Report Summarization</h2>
+                           
                             <p class="text-sm text-slate-500 mt-0.5" id="reportsPageSub">Protected patient records infused with real-time Gemini API summarization.</p>
                         </div>
-                        <button type="button" class="btn btn-primary bg-gradient-to-r from-purple-600 to-teal-600 border-none shadow-md" onclick="generateGeminiAiReportSummary()">
+                        <button class="btn btn-primary bg-gradient-to-r from-purple-600 to-teal-600 border-none shadow-md" onclick="generateGeminiAiReportSummary()">
+                           
                             Run AI Report Analysis
                         </button>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                       
                         <div class="lg:col-span-7 space-y-4">
                             <div class="flex items-center justify-between mb-2">
                                 <h3 class="font-bold text-slate-900" id="reportsListHeading">Clinical Reports Access</h3>
                                 <span class="text-xs text-slate-500" id="reportsAccessNotice">Strict Access Controls Applied</span>
                             </div>
 
-                            <div id="reportsListContainer" class="space-y-4"></div>
+                            <div id="reportsListContainer" class="space-y-4">
+                               
+                            </div>
                         </div>
 
+                      
                         <aside class="lg:col-span-5 sticky top-24">
                             <div class="bg-gradient-to-b from-white to-blue-50/50 border border-blue-200 rounded-2xl p-5 shadow-lg">
                                 <div class="flex items-center justify-between pb-3 border-b border-blue-100 mb-4">
@@ -496,7 +538,7 @@
                                 </div>
 
                                 <div id="geminiAiSummaryOutput" class="text-xs leading-relaxed text-slate-800 space-y-3 min-h-[160px]">
-                                    <p class="text-slate-500 italic text-center py-8">Click "Run AI Report Analysis" to synthesize all accessible hospital clinical notes with live AI.</p>
+                                    <p class="text-slate-500 italic text-center py-8">Click "Run Gemini AI Report Analysis" to synthesize all accessible hospital clinical notes with live AI.</p>
                                 </div>
 
                                 <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
@@ -508,7 +550,8 @@
                     </div>
                 </section>
 
-                <!-- CHAT -->
+
+                <!-- button four : chat  -->
                 <section id="tab-chat" class="content-tab">
                     <div class="flex items-center justify-between mb-4">
                         <div>
@@ -518,26 +561,39 @@
                     </div>
 
                     <div class="chat-workspace">
+                     
                         <div class="bg-slate-50 border-r border-slate-200 p-3.5 flex flex-col justify-between overflow-y-auto">
                             <div>
                                 <h4 class="font-bold text-[11px] uppercase text-slate-400 tracking-wider mb-2.5" id="chatChannelsTitle">
                                     Direct Message Channels
                                 </h4>
-                                <div class="space-y-1.5" id="chatChannelSlotsContainer"></div>
+                                <div class="space-y-1.5" id="chatChannelSlotsContainer">
+                                   
+                                </div>
                             </div>
 
                             <div class="p-3 bg-slate-100 rounded-xl text-xs space-y-1.5 border border-slate-200 mt-4">
                                 <h5 class="font-bold text-slate-800 text-[11px] uppercase tracking-wider">File Context</h5>
-                                <div id="chatSidebarContextDetails" class="space-y-1 text-slate-600 text-[11px]"></div>
+                                <div id="chatSidebarContextDetails" class="space-y-1 text-slate-600 text-[11px]">
+                                  
+                                </div>
                             </div>
                         </div>
 
+                        <!-- here starts the main messaging area -->
                         <div class="flex flex-col bg-white">
+                          
                             <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center text-xs text-slate-700">
-                                <div class="flex items-center gap-2" id="chatActiveHeaderInfo"></div>
+                                <div class="flex items-center gap-2" id="chatActiveHeaderInfo">
+                                  
+                                </div>
+                               
                             </div>
 
-                            <div class="chat-messages-container" id="chatMessagesContainer"></div>
+                           
+                            <div class="chat-messages-container" id="chatMessagesContainer">
+                               
+                            </div>
 
                             <form onsubmit="handleSendMessage(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
                                 <input type="text" id="chatInputText" required placeholder="Type clinical note or symptom question..." class="flex-1 px-3.5 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-teal-600">
@@ -547,7 +603,7 @@
                     </div>
                 </section>
 
-                <!-- DIRECTORY -->
+
                 <section id="tab-directory" class="content-tab">
                     <div class="flex items-center justify-between mb-6">
                         <div>
@@ -556,27 +612,35 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="directoryCardsGrid"></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="directoryCardsGrid">
+                       
+                    </div>
                 </section>
             </div>
         </main>
     </div>
 
+
     <div class="modal-backdrop hidden" id="sessionBookingModal">
         <div class="modal-window">
             <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
                 <h3 class="font-bold text-slate-900 text-lg" id="modalBookingTitle">Request Telehealth Consultation Session</h3>
-                <button type="button" class="text-slate-400 text-xl font-bold hover:text-slate-600" onclick="closeSessionBookingModal()">&times;</button>
+                <button class="text-slate-400 text-xl font-bold hover:text-slate-600" onclick="closeSessionBookingModal()">&times;</button>
             </div>
 
             <form onsubmit="handleSessionBookingSubmit(event)" class="space-y-4">
                 <div id="modalTargetUserGroup">
                     <label class="block text-xs font-bold text-slate-700 mb-1" id="modalTargetSelectLabel">Select Specialist Doctor:</label>
-                    <select id="modalTargetSelect" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"></select>
+                    <select id="modalTargetSelect" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none">
+                      
+                    </select>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
+
+
                     <div>
+
                         <label class="block text-xs font-bold text-slate-700 mb-1">Proposed Date:</label>
                         <input type="date" id="modalSessionDate" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none" value="2026-11-15">
                     </div>
@@ -584,19 +648,23 @@
                         <label class="block text-xs font-bold text-slate-700 mb-1">Proposed Time:</label>
                         <select id="modalSessionTime" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none">
                             <option value="09:30 AM">09:30 AM</option>
+
                             <option value="11:00 AM" selected>11:00 AM</option>
-                            <option value="02:15 PM">02:15 PM</option>
+                           <option value="02:15 PM">02:15 PM</option>
                             <option value="04:30 PM">04:30 PM</option>
                             <option value="05:00 PM">05:00 PM</option>
                             <option value="06:15 PM">06:15 PM</option>
+
                         </select>
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Consultation Mode:</label>
+
                     <select id="modalSessionMode" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none">
                         <option value="Secure Chat (WebDoc)">Secure Chat (WebDoc)</option>
+
                         <option value="Video Consultation">Video Consultation</option>
                         <option value="In-Person Hospital Visit">In-Person Hospital Visit</option>
                     </select>
@@ -608,7 +676,7 @@
                 </div>
 
                 <p class="text-[11px] text-amber-700 bg-amber-50 p-2.5 rounded-lg border border-amber-200" id="modalWorkflowNotice">
-                    Doctor requests remain in 'Pending Patient Acceptance' until accepted by the patient.
+                     Doctor requests remain in 'Pending Patient Acceptance' until accepted by the patient.
                 </p>
 
                 <div class="flex justify-end gap-2 pt-2">
@@ -619,17 +687,20 @@
         </div>
     </div>
 
-    <!-- SOS Modal -->
+
+    <!-- modaling the sos button (in REDf coloorrr) -->
     <div class="modal-backdrop hidden" id="emergencyModal">
         <div class="modal-window border-2 border-red-500">
             <div class="flex items-center justify-between pb-2 border-b border-red-200 mb-3">
                 <span class="bg-red-600 text-white font-black text-xs px-2.5 py-1 rounded">EMERGENCY PROTOCOL</span>
-                <button type="button" class="text-slate-400 text-xl font-bold" onclick="closeEmergencyModal()">&times;</button>
+                <button class="text-slate-400 text-xl font-bold" onclick="closeEmergencyModal()">&times;</button>
             </div>
             <div class="text-center py-2 space-y-3">
                 <div class="text-2xl font-black text-red-600">[SOS ALERT]</div>
+
                 <h3 class="text-xl font-bold text-red-700">Immediate Medical Emergency</h3>
                 <p class="text-xs text-slate-600 leading-relaxed">
+
                     WebDoc Telehealth is strictly for non-emergencies. If you or your patient are experiencing chest pain, severe dyspnea, sudden weakness, or loss of consciousness, do not wait for chat response.
                 </p>
                 <div class="bg-red-50 border-2 border-dashed border-red-300 p-4 rounded-xl">
@@ -641,17 +712,35 @@
                 </div>
             </div>
             <div class="mt-4 text-center">
-                <button type="button" class="btn btn-outline text-xs" onclick="closeEmergencyModal()">Close & Return to Portal</button>
+                <button class="btn btn-outline text-xs" onclick="closeEmergencyModal()">Close & Return to Portal</button> <!--there also an alt option for the 997 (ambuolance) which is the 911 which is a unifed central emergancy communication in saudi arabia-->
             </div>
+
         </div>
+
     </div>
 
+
+
     <script>
+
+
+/*
+
+This is the starting of the javascript code which is the main logic of the whole application and the main logic of the whole platform, i have added the comments in the code to make it easier to understand, i have also added some of the research and references which i have used to make this project and also to make it more realistic and also to make it more secure and also to make it more user friendly and also to make it more accessible for the users.
+* WebDoc Telehealth Platform - Core Application & Security Logic
+* Architecture: Standalone Dual-Portal SPA (this is the demo which helps accessing and swtiching easier for explaining, and so as a "final" interface is also accessable. 
+* Security: Role-Based Access Control (RBAC), AES-256-GCM storage encryption,
+* PBKDF2-SHA256 key derivation, XSS output sanitization, and state-locked messaging.
+*/
+
+        /* 
+         for the data added in the website i have put 6 patients and 6 doctors aling with their info ofc, which i have made a research about and also used the link and websites which prof sarah proivided me in one of our office meetings, i have added a diagnosis (BMD) one of the illness i have usedon a character in my personal writing which i have so much inforamtion abt  */
+
         const PATIENTS = [
             {
                 id: "patient-1",
                 email: "lance@webdoc.com",
-                password: "lance@8181",
+                password: "lance@8181", /* the passwords used here are not real */
                 name: "Lance Savino",
                 age: 21,
                 gender: "Male",
@@ -763,10 +852,10 @@
                 id: "doc-1",
                 email: "fahad@webdoc.com",
                 password: "fahad@6565",
-                name: "Dr. Fahad Al-Khamis",
+                name: "Dr. Fahad Al-Khamis", /* doc fahad is one of the best doctors that have cared for  me and directed  me to other good doctors that help with my own persona case which is why decided to use his name in my project. */
                 title: "Consultant Neurologist & Neurophysiology",
                 specialty: "Neurology",
-                hospital: "King Faisal Specialist Hospital",
+                hospital: "King Faisal Specialist Hospital", /*  this is really where he works */
                 avatarInitials: "DF",
                 assignedPatientIds: ["patient-1"]
             },
@@ -827,8 +916,12 @@
             }
         ];
 
-        let SESSIONS = [
-            {
+        
+let SESSIONS = [
+        
+
+    {
+
                 id: "session-101",
                 patientId: "patient-1",
                 doctorId: "doc-1",
@@ -863,6 +956,7 @@
             }
         ];
 
+        // CLINICAL REPORTS
         const CLINICAL_REPORTS = [
             {
                 id: "rep-101",
@@ -944,117 +1038,129 @@
                 content: "LAD drug-eluting stent in place. Patient is compliant with Ticagrelor and Aspirin without bleeding episodes. Advised gradual increase in walking.",
                 tags: ["Post-PCI", "Dual Antiplatelet", "Cardiac Rehab"]
             }
-        ];
+        ]
 
-        let DIRECT_CHAT_THREADS = {
-            "patient-1_doc-1": [
-                { id: "m1", senderId: "doc-1", senderName: "Dr. Fahad Al-Khamis", role: "doctor", time: "09:00 AM", text: "Hello Lance, our consultation is confirmed. How are you feeling on the current Prednisolone dose?" },
-                { id: "m2", senderId: "patient-1", senderName: "Lance Savino", role: "patient", time: "09:04 AM", text: "I feel dizzy after taking the morning prednisolone tablet." }
-            ],
-            "patient-2_doc-3": [
-                { id: "m3", senderId: "doc-3", senderName: "Dr. Youssef Al-Qasim", role: "doctor", time: "10:10 AM", text: "Hello Tariq, your session is confirmed. Please share your fasting blood sugar reading today." },
-                { id: "m4", senderId: "patient-2", senderName: "Tariq Al-Ghamdi", role: "patient", time: "10:15 AM", text: "Fasting blood sugar was 168 mg/dL today. Should I take the second metformin dose?" }
-            ],
-            "patient-3_doc-4": [
-                { id: "m5", senderId: "doc-4", senderName: "Dr. Reem Al-Khatib", role: "doctor", time: "11:00 AM", text: "Hello Fatima, your session is confirmed. How has your wrist stiffness been this morning?" },
-                { id: "m6", senderId: "patient-3", senderName: "Fatima Al-Zahrani", role: "patient", time: "11:05 AM", text: "Wrist stiffness lasted 45 minutes this morning. Is that an improvement?" }
-            ]
-        };
+document.addEventListener("DOMContentLoaded", async () => {
+    await loadEncryptedDatabase();
+    switchPortal("patient");
+});
 
-        // Web Crypto API Security
-        const webdoc_hashes = "WebDoc-KSA-NDMO-2026-SecretKeyMaterial";
+let DIRECT_CHAT_THREADS = {
+    "patient-1_doc-1": [
 
-        function sanitizeHTML(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
+        { id: "m1", senderId: "doc-1", senderName: "Dr. Fahad Al-Khamis", role: "doctor", time: "09:00 AM", text: "Hello Lance, our consultation is confirmed. How are you feeling on the current Prednisolone dose?" },
+        { id: "m2", senderId: "patient-1", senderName: "Lance Savino", role: "patient", time: "09:04 AM", text: "I feel dizzy after taking the morning prednisolone tablet." }
+    ],
+    "patient-2_doc-3": [
+        { id: "m3", senderId: "doc-3", senderName: "Dr. Youssef Al-Qasim", role: "doctor", time: "10:10 AM", text: "Hello Tariq, your session is confirmed. Please share your fasting blood sugar reading today." },
+        { id: "m4", senderId: "patient-2", senderName: "Tariq Al-Ghamdi", role: "patient", time: "10:15 AM", text: "Fasting blood sugar was 168 mg/dL today. Should I take the second metformin dose?" }
+    ],
+    "patient-3_doc-4": [
+        { id: "m5", senderId: "doc-4", senderName: "Dr. Reem Al-Khatib", role: "doctor", time: "11:00 AM", text: "Hello Fatima, your session is confirmed. How has your wrist stiffness been this morning?" },
+        { id: "m6", senderId: "patient-3", senderName: "Fatima Al-Zahrani", role: "patient", time: "11:05 AM", text: "Wrist stiffness lasted 45 minutes this morning. Is that an improvement?" }
+    ]
+};
 
-        async function getAesGcmKey() {
-            const encoder = new TextEncoder();
-            const keyMaterial = await crypto.subtle.importKey(
-                "raw",
-                encoder.encode(webdoc_hashes),
-                { name: "PBKDF2" },
-                false,
-                ["deriveKey"]
-            );
-            return crypto.subtle.deriveKey(
-                {
-                    name: "PBKDF2",
-                    salt: encoder.encode("WebDoc_Clinical_Salt_v3"),
-                    iterations: 100000,
-                    hash: "SHA-256"
-                },
-                keyMaterial,
-                { name: "AES-GCM", length: 256 },
-                false,
-                ["encrypt", "decrypt"]
-            );
-        }
+//  WEBDOC security (WEB CRYPTO API) 
+const webdoc_hashes = "WebDoc-KSA-NDMO-2026-SecretKeyMaterial";
 
-        async function encryptPayloadAES256(dataObj) {
-            const key = await getAesGcmKey();
-            const iv = crypto.getRandomValues(new Uint8Array(12));
-            const encoded = new TextEncoder().encode(JSON.stringify(dataObj));
-            const cipherBuffer = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
+function sanitizeHTML(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
 
-            return JSON.stringify({
-                iv: btoa(String.fromCharCode(...iv)),
-                ciphertext: btoa(String.fromCharCode(...new Uint8Array(cipherBuffer)))
-            });
-        }
+async function sha256Hash(plainText) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(plainText);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+}
 
-        async function decryptPayloadAES256(storedJsonString) {
-            const parsed = JSON.parse(storedJsonString);
-            const key = await getAesGcmKey();
-            const iv = Uint8Array.from(atob(parsed.iv), c => c.charCodeAt(0));
-            const ciphertext = Uint8Array.from(atob(parsed.ciphertext), c => c.charCodeAt(0));
+async function getAesGcmKey() {
+    const encoder = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(webdoc_hashes),
+        { name: "PBKDF2" },
+        false,
+        ["deriveKey"]
+    );
+    return crypto.subtle.deriveKey(
+        {
+            name: "PBKDF2",
+            salt: encoder.encode("WebDoc_Clinical_Salt_v3"),
+            iterations: 100000,
+            hash: "SHA-256"
+        },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+    );
+}
 
-            const decryptedBuffer = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext);
-            return JSON.parse(new TextDecoder().decode(decryptedBuffer));
-        }
+async function encryptPayloadAES256(dataObj) {
+    const key = await getAesGcmKey();
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encoded = new TextEncoder().encode(JSON.stringify(dataObj));
+    const cipherBuffer = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
 
-        async function saveDatabase() {
-            try {
-                if (!window.crypto || !window.crypto.subtle) return;
-                const encryptedSessions = await encryptPayloadAES256(SESSIONS);
-                const encryptedChats = await encryptPayloadAES256(DIRECT_CHAT_THREADS);
-                localStorage.setItem("webdoc_sessions_enc", encryptedSessions);
-                localStorage.setItem("webdoc_chats_enc", encryptedChats);
-            } catch (e) {
-                console.warn("Storage save skipped:", e);
-            }
-        }
+    return JSON.stringify({
+        iv: btoa(String.fromCharCode(...iv)),
+        ciphertext: btoa(String.fromCharCode(...new Uint8Array(cipherBuffer)))
+    });
+}
 
-        async function loadEncryptedDatabase() {
-            try {
-                if (!window.crypto || !window.crypto.subtle) return;
-                const encSessions = localStorage.getItem("webdoc_sessions_enc");
-                const encChats = localStorage.getItem("webdoc_chats_enc");
-                if (encSessions) SESSIONS = await decryptPayloadAES256(encSessions);
-                if (encChats) DIRECT_CHAT_THREADS = await decryptPayloadAES256(encChats);
-            } catch (e) {
-                console.warn("Integrity check failed or fresh storage initialized.");
-            }
-        }
+async function decryptPayloadAES256(storedJsonString) {
+    const parsed = JSON.parse(storedJsonString);
+    const key = await getAesGcmKey();
+    const iv = Uint8Array.from(atob(parsed.iv), c => c.charCodeAt(0));
+    const ciphertext = Uint8Array.from(atob(parsed.ciphertext), c => c.charCodeAt(0));
 
-        let currentPortal = "patient";
-        let currentAuthUser = null;
+    const decryptedBuffer = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext);
+    return JSON.parse(new TextDecoder().decode(decryptedBuffer));
+}
+
+async function saveDatabase() {
+    const encryptedSessions = await encryptPayloadAES256(SESSIONS);
+    const encryptedChats = await encryptPayloadAES256(DIRECT_CHAT_THREADS);
+    localStorage.setItem("webdoc_sessions_enc", encryptedSessions);
+    localStorage.setItem("webdoc_chats_enc", encryptedChats);
+}
+
+async function loadEncryptedDatabase() {
+    try {
+        const encSessions = localStorage.getItem("webdoc_sessions_enc");
+        const encChats = localStorage.getItem("webdoc_chats_enc");
+        if (encSessions) SESSIONS = await decryptPayloadAES256(encSessions);
+        if (encChats) DIRECT_CHAT_THREADS = await decryptPayloadAES256(encChats);
+    } catch (e) {
+        console.warn("Integrity check failed or fresh storage initialized.");
+    }
+}
+
+
+       
+
+        let currentPortal = "patient"; 
+        let currentAuthUser = null;    
         let currentActiveTab = "dashboard";
-        let activeChatPeerId = null;
+        let activeChatPeerId = null;  // this checks which portal is opened 
 
-        document.addEventListener("DOMContentLoaded", async () => {
-            switchPortal("patient");
-            await loadEncryptedDatabase();
-        });
+
+       
+        
+
 
         function switchPortal(portalType) {
             currentPortal = portalType;
-            currentAuthUser = null;
+            currentAuthUser = null; 
             currentActiveTab = "dashboard";
             activeChatPeerId = null;
 
@@ -1065,9 +1171,11 @@
 
             if (currentPortal === "patient") {
                 pBtn.classList.add("active");
+
                 dBtn.classList.remove("active");
-                headerTitle.textContent = "WebDoc Patient Portal";
-                headerSub.textContent = "Patient Medical Dashboard & Multi-Doctor";
+
+                headerTitle.textContent ="WebDoc Patient Portal";
+                headerSub.textContent ="Patient Medical Dashboard & Multi-Doctor";
                 document.getElementById("loginPortalTitle").textContent = "Patient Telehealth Sign In";
                 document.getElementById("loginPortalSub").textContent = "Access your personal medical file, session requests & AI summaries.";
                 document.getElementById("dashActionBtn").textContent = "Request Consultation Session";
@@ -1076,9 +1184,10 @@
             } else {
                 dBtn.classList.add("active");
                 pBtn.classList.remove("active");
-                headerTitle.textContent = "WebDoc Doctor Portal";
+                headerTitle.textContent ="WebDoc Doctor Portal";
                 headerSub.textContent = "Doctor Clinical Workstation & Assigned Patient";
                 document.getElementById("loginPortalTitle").textContent = "Doctor Telehealth Sign In";
+
                 document.getElementById("loginPortalSub").textContent = "Access assigned patient files, request sessions & analyze clinical notes.";
                 document.getElementById("dashActionBtn").textContent = "Send Session Request to Patient";
                 document.getElementById("navAppointmentsLabel").textContent = "Patient Session Requests";
@@ -1090,35 +1199,44 @@
             showLoginView();
         }
 
-        function showLoginView() {
-            document.getElementById("appSidebar").classList.add("sidebar-closed");
-            document.getElementById("sidebarToggleBtn").classList.add("hidden");
+function showLoginView() {
+
+    document.getElementById("appSidebar").classList.add("hidden");
             document.getElementById("loginView").classList.remove("hidden");
             document.getElementById("authenticatedAppViews").classList.add("hidden");
             document.getElementById("sidebarProfileCard").innerHTML = `
                 <div class="text-xs text-slate-500 italic p-1">Please sign in to access portal.</div>
             `;
+
+    document.getElementById("sidebarToggleBtn").classList.add("hidden");
+
             document.getElementById("sessionBadgeCount").textContent = "0";
         }
+
+
 
         function renderAuthHeader() {
             const container = document.getElementById("headerAuthStatus");
             if (currentAuthUser) {
                 container.innerHTML = `
-                    <div class="text-right text-xs hidden sm:block">
+                    <div class="text-right text-xs">
                         <span class="block font-bold text-slate-900">${currentAuthUser.name}</span>
                         <span class="text-slate-500">${currentPortal === 'patient' ? currentAuthUser.diagnosisShort : currentAuthUser.specialty}</span>
                     </div>
-                    <button type="button" class="btn btn-sm btn-outline text-xs text-red-600 border-red-200 hover:bg-red-50" onclick="logout()">Sign Out</button>
+
+                    <button class="btn btn-sm btn-outline text-xs text-red-600 border-red-200 hover:bg-red-50" onclick="logout()">Sign Out</button>
                 `;
+
             } else {
                 container.innerHTML = `
-                    <span class="text-xs text-slate-500 font-semibold hidden sm:inline">Status: Not Signed In</span>
+
+                    <span class="text-xs text-slate-500 font-semibold">Status: Not Signed In</span>
                 `;
             }
         }
 
-        function renderQuickDemoLogins() {
+function renderQuickDemoLogins() {
+
             const container = document.getElementById("quickDemoLoginsContainer");
             container.innerHTML = "";
 
@@ -1138,8 +1256,10 @@
                 DOCTORS.forEach(d => {
                     const btn = document.createElement("button");
                     btn.type = "button";
+
                     btn.className = "text-left text-xs p-2 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-lg transition-colors";
                     btn.innerHTML = `
+
                         <span class="block font-bold text-slate-900">${d.name}</span>
                         <span class="text-[10px] text-blue-700 block">${d.email}</span>
                     `;
@@ -1149,6 +1269,9 @@
             }
         }
 
+
+      
+
         function handleLoginSubmit(e) {
             e.preventDefault();
             const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
@@ -1156,86 +1279,98 @@
             loginWithCredentials(email, pass);
         }
 
-        function loginWithCredentials(email, password) {
+function loginWithCredentials(email, password) {
+
             const errEl = document.getElementById("loginErrorMsg");
             errEl.classList.add("hidden");
 
-            if (currentPortal === "patient") {
+    if (currentPortal === "patient") {
+
                 const pat = PATIENTS.find(p => p.email.toLowerCase() === email && p.password === password);
-                if (pat) {
+        if (pat) {
+
                     currentAuthUser = pat;
                     activeChatPeerId = pat.assignedDoctorId;
                     onLoginSuccess();
-                } else {
-                    errEl.textContent = "Invalid Patient Email or Password. Please enter valid credentials.";
+        } else {
+
+                    errEl.textContent ="Invalid Patient Email or Password. Please enter valid credentials.";
                     errEl.classList.remove("hidden");
                 }
-            } else {
+    } else {
+
                 const doc = DOCTORS.find(d => d.email.toLowerCase() === email && d.password === password);
                 if (doc) {
                     currentAuthUser = doc;
                     activeChatPeerId = doc.assignedPatientIds && doc.assignedPatientIds.length > 0 ? doc.assignedPatientIds[0] : "patient-1";
                     onLoginSuccess();
                 } else {
-                    errEl.textContent = "Invalid Doctor Email or Password. (Format: doctorname@webdoc.com / doctorname@8181)";
+                    errEl.textContent = "Invalid Doctor Email or Password. (Format: doctorname@webdoc.com / doctorname@8181) ";
                     errEl.classList.remove("hidden");
                 }
             }
         }
 
-        function onLoginSuccess() {
+function onLoginSuccess() {
+
             document.getElementById("loginView").classList.add("hidden");
-            document.getElementById("authenticatedAppViews").classList.remove("hidden");
-            document.getElementById("sidebarToggleBtn").classList.remove("hidden");
-
-            if (window.innerWidth > 768) {
-                document.getElementById("appSidebar").classList.remove("sidebar-closed");
-            } else {
-                document.getElementById("appSidebar").classList.add("sidebar-closed");
-            }
-
+    document.getElementById("authenticatedAppViews").classList.remove("hidden");
+    document.getElementById("sidebarToggleBtn").classList.remove("hidden");
+    if (window.innerWidth > 768) {
+        document.getElementById("appSidebar").classList.remove("hidden");
+    } else {
+        document.getElementById("appSidebar").classList.add("hidden");
+    }
             renderAuthHeader();
             renderSidebarProfile();
-            switchTab("dashboard", false);
+            switchTab("dashboard");
             renderDashboard();
             renderSessionsList();
             renderReportsList();
             renderDirectoryView();
             renderChatWorkspace();
-        }
+}
+function toggleSidebar() {
+    document.getElementById("appSidebar").classList.toggle("hidden");
+}
 
-        function toggleSidebar(e) {
-            if (e) e.stopPropagation();
-            document.getElementById("appSidebar").classList.toggle("sidebar-closed");
-        }
+function logout() {
 
-        function logout() {
             currentAuthUser = null;
             activeChatPeerId = null;
             renderAuthHeader();
             showLoginView();
         }
 
-        function renderSidebarProfile() {
+
+
+function renderSidebarProfile() {
+
             const card = document.getElementById("sidebarProfileCard");
-            if (currentPortal === "patient") {
+    if (currentPortal === "patient") {
+
                 const initials = currentAuthUser.name.split(" ").map(n => n[0]).join("");
-                card.innerHTML = `
+        card.innerHTML = `
+
                     <div class="w-10 h-10 bg-teal-600 text-white rounded-full font-bold flex items-center justify-center shrink-0 text-sm shadow">
                         ${initials}
                     </div>
+
                     <div class="overflow-hidden">
                         <h3 class="font-bold text-slate-900 text-xs truncate">${currentAuthUser.name}</h3>
                         <p class="text-[11px] text-slate-500 truncate">${currentAuthUser.diagnosisShort}</p>
                         <span class="text-[10px] bg-teal-100 text-teal-800 font-bold px-1.5 py-0.5 rounded mt-0.5 inline-block">File: ${currentAuthUser.fileNo}</span>
                     </div>
                 `;
-            } else {
+    } else {
+
                 card.innerHTML = `
                     <div class="w-10 h-10 bg-blue-600 text-white rounded-full font-bold flex items-center justify-center shrink-0 text-sm shadow">
                         ${currentAuthUser.avatarInitials}
                     </div>
+
                     <div class="overflow-hidden">
+
                         <h3 class="font-bold text-slate-900 text-xs truncate">${currentAuthUser.name}</h3>
                         <p class="text-[11px] text-slate-500 truncate">${currentAuthUser.specialty}</p>
                         <span class="text-[10px] bg-blue-100 text-blue-800 font-bold px-1.5 py-0.5 rounded mt-0.5 inline-block">${currentAuthUser.hospital}</span>
@@ -1244,7 +1379,10 @@
             }
         }
 
-        function switchTab(tabId, autoCloseMobile = false) {
+
+      
+
+        function switchTab(tabId) { /* switching between buttons mechinism */
             currentActiveTab = tabId;
             document.querySelectorAll(".nav-item").forEach(item => {
                 if (item.getAttribute("data-tab") === tabId) {
@@ -1252,11 +1390,10 @@
                 } else {
                     item.classList.remove("active");
                 }
+                if (window.innerWidth <= 768) {
+                    document.getElementById("appSidebar").classList.add("hidden");
+                }
             });
-
-            if (autoCloseMobile && window.innerWidth <= 768) {
-                document.getElementById("appSidebar").classList.add("sidebar-closed");
-            }
 
             document.querySelectorAll(".content-tab").forEach(sec => sec.classList.remove("active"));
             const target = document.getElementById(`tab-${tabId}`);
@@ -1267,18 +1404,22 @@
             }
         }
 
-        function resetToCurrentPortalDash() {
-            if (!currentAuthUser) return;
-            switchTab("dashboard", false);
+function resetToCurrentPortalDash() {
+
+            switchTab("dashboard");
         }
 
-        function renderDashboard() {
+
+       
+function renderDashboard() {
+
             if (!currentAuthUser) return;
 
             const welcomeHeading = document.getElementById("dashWelcomeHeading");
             const subHeading = document.getElementById("dashSubHeading");
 
-            if (currentPortal === "patient") {
+    if (currentPortal === "patient") {
+
                 welcomeHeading.textContent = `Welcome, ${currentAuthUser.name}`;
                 subHeading.textContent = `Managing your chronic health files for ${currentAuthUser.diagnosis} with multi-doctor access.`;
 
@@ -1311,8 +1452,8 @@
                 `;
 
             } else {
-                welcomeHeading.textContent = `Welcome, ${currentAuthUser.name}`;
-                subHeading.textContent = `Attending Physician Workstation. Viewing assigned patients & clinical logs.`;
+                welcomeHeading.textContent =`Welcome, ${currentAuthUser.name}`;
+                subHeading.textContent =`Attending Physician Workstation. Viewing assigned patients & clinical logs.`;
 
                 const doctorSessions = SESSIONS.filter(s => s.doctorId === currentAuthUser.id && s.status === "Confirmed");
                 if (doctorSessions.length > 0) {
@@ -1324,8 +1465,9 @@
                     document.getElementById("statNextSessionSub").textContent = "Send request to patient";
                 }
 
-                const doctorAssignedPatientIds = currentAuthUser.assignedPatientIds || [];
-                const doctorAccessibleReports = CLINICAL_REPORTS.filter(r => doctorAssignedPatientIds.includes(r.patientId));
+        const doctorAssignedPatientIds = currentAuthUser.assignedPatientIds || [];
+
+                const doctorAccessibleReports =CLINICAL_REPORTS.filter(r => doctorAssignedPatientIds.includes(r.patientId));
                 document.getElementById("statReportCount").textContent = `${doctorAccessibleReports.length} Assigned Reports`;
                 document.getElementById("statReportCountSub").textContent = `Across ${doctorAssignedPatientIds.length} assigned patient(s)`;
 
@@ -1346,26 +1488,27 @@
         }
 
         function renderDashboardSessionsPreview() {
-            const container = document.getElementById("dashSessionsPreview");
+            const container =  document.getElementById("dashSessionsPreview");
             container.innerHTML = "";
 
             let relevantSessions = [];
             if (currentPortal === "patient") {
-                relevantSessions = SESSIONS.filter(s => s.patientId === currentAuthUser.id);
+                relevantSessions = SESSIONS.filter(s=> s.patientId === currentAuthUser.id);
             } else {
-                relevantSessions = SESSIONS.filter(s => s.doctorId === currentAuthUser.id);
+                relevantSessions = SESSIONS.filter(s => s.doctorId=== currentAuthUser.id);
             }
 
-            if (relevantSessions.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No active session requests or appointments found.</p>`;
+            if (relevantSessions.length=== 0) {
+                container.innerHTML =`<p class="text-xs text-slate-500 py-4 text-center">No active session requests or appointments found.</p>`;
                 return;
             }
 
             relevantSessions.forEach(s => {
-                const pat = PATIENTS.find(p => p.id === s.patientId);
-                const doc = DOCTORS.find(d => d.id === s.doctorId);
 
-                let statusBadgeClass = "status-pending";
+                const pat = PATIENTS.find(p=> p.id === s.patientId);
+                const doc = DOCTORS.find(d => d.id  === s.doctorId);
+
+                let statusBadgeClass ="status-pending";
                 if (s.status === "Confirmed") statusBadgeClass = "status-confirmed";
                 if (s.status === "Rejected") statusBadgeClass = "status-rejected";
 
@@ -1380,7 +1523,7 @@
                     <div class="text-right">
                         <span class="status-pill ${statusBadgeClass} mb-1">${s.status}</span>
                         ${(currentPortal === 'patient' && s.status === 'Pending Patient Acceptance') ? `
-                            <button type="button" class="block btn btn-sm btn-teal mt-1 text-[11px]" onclick="acceptSessionRequest('${s.id}')">Accept Request</button>
+                            <button class="block btn btn-sm btn-teal mt-1 text-[11px]" onclick="acceptSessionRequest('${s.id}')">Accept Request</button>
                         ` : ''}
                     </div>
                 `;
@@ -1388,50 +1531,58 @@
             });
         }
 
-        function renderSessionsList() {
+
+
+function renderSessionsList() {
+
             const container = document.getElementById("sessionsGridContainer");
             container.innerHTML = "";
 
-            let filteredSessions = [];
+            let filteredSessions =[];
             if (currentPortal === "patient") {
-                filteredSessions = SESSIONS.filter(s => s.patientId === currentAuthUser.id);
+                filteredSessions = SESSIONS.filter(s => s.patientId ===currentAuthUser.id);
                 document.getElementById("sessionPageTitle").textContent = "Patient Session Requests & Schedule";
                 document.getElementById("sessionPageSub").textContent = "Review session requests sent by your doctors. Accept or decline below.";
                 document.getElementById("btnRequestNewSession").textContent = "+ Book Session";
             } else {
-                filteredSessions = SESSIONS.filter(s => s.doctorId === currentAuthUser.id);
+                filteredSessions = SESSIONS.filter(s => s.doctorId===currentAuthUser.id);
                 document.getElementById("sessionPageTitle").textContent = "Doctor Session Requests Workstation";
                 document.getElementById("sessionPageSub").textContent = "Doctors send session requests to assigned patients. Sessions trigger upon patient acceptance.";
                 document.getElementById("btnRequestNewSession").textContent = "+ Send Session Request to Patient";
             }
 
-            if (filteredSessions.length === 0) {
+            if (filteredSessions.length ===0) {
                 container.innerHTML = `<div class="col-span-full card text-center py-8 text-xs text-slate-500">No session requests currently logged.</div>`;
                 return;
             }
 
-            filteredSessions.forEach(s => {
-                const pat = PATIENTS.find(p => p.id === s.patientId);
+            filteredSessions.forEach(s =>{
+                const pat = PATIENTS.find(p =>p.id ===s.patientId);
                 const doc = DOCTORS.find(d => d.id === s.doctorId);
 
                 let badgeClass = "status-pending";
-                if (s.status === "Confirmed") badgeClass = "status-confirmed";
-                if (s.status === "Rejected") badgeClass = "status-rejected";
+                if (s.status ==="Confirmed")badgeClass="status-confirmed";
+                if (s.status === "Rejected")badgeClass = "status-rejected";
 
                 const card = document.createElement("div");
-                card.className = "card flex flex-col justify-between";
-                card.innerHTML = `
-                    <div>
+                card.className ="card flex flex-col justify-between";
+                card.innerHTML =`
+                   
+                <div>
                         <div class="flex items-start justify-between mb-3">
-                            <div>
-                                <h4 class="font-bold text-slate-900 text-sm">${currentPortal === 'patient' ? doc.name : pat.name}</h4>
-                                <span class="text-xs text-teal-700 font-semibold">${currentPortal === 'patient' ? doc.specialty : pat.diagnosisShort}</span>
-                            </div>
+                           
+                        <div>
+
+                        <h4 class="font-bold text-slate-900 text-sm">${currentPortal === 'patient' ? doc.name : pat.name}</h4>
+
+                        <span class="text-xs text-teal-700 font-semibold">${currentPortal === 'patient' ? doc.specialty : pat.diagnosisShort}</span>
+                           
+                        </div>
                             <span class="status-pill ${badgeClass}">${s.status}</span>
                         </div>
 
                         <div class="space-y-1.5 text-xs text-slate-700 mb-4 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                            <p><strong>${s.date}</strong> at <strong>${s.time}</strong></p>
+                             <p><strong>${s.date}</strong> at <strong>${s.time}</strong></p>
                             <p>Mode: ${s.mode}</p>
                             <p>Initiated By: <strong class="capitalize">${s.requestedBy}</strong></p>
                             <p class="pt-1 text-slate-600 border-t border-slate-200">"${s.reason}"</p>
@@ -1439,16 +1590,18 @@
                     </div>
 
                     <div class="pt-3 border-t border-slate-200 flex items-center gap-2">
-                        ${(currentPortal === 'patient' && s.status === 'Pending Patient Acceptance') ? `
-                            <button type="button" class="flex-1 btn btn-sm btn-teal" onclick="acceptSessionRequest('${s.id}')">Accept Session</button>
-                            <button type="button" class="btn btn-sm btn-outline text-red-600 border-red-200" onclick="rejectSessionRequest('${s.id}')">Decline</button>
+                        ${(currentPortal ==='patient'&& s.status ==='Pending Patient Acceptance') ? `
+                            <button class="flex-1 btn btn-sm btn-teal" onclick="acceptSessionRequest('${s.id}')">Accept Session</button>
+                            <button class="btn btn-sm btn-outline text-red-600 border-red-200" onclick="rejectSessionRequest('${s.id}')">Decline</button>
                         ` : `
-                            <button type="button" class="w-full btn btn-sm btn-outline" onclick="openChatWithPeer('${currentPortal === 'patient' ? doc.id : pat.id}')">Open Direct Messaging</button>
+                            <button class="w-full btn btn-sm btn-outline" onclick="openChatWithPeer('${currentPortal === 'patient' ? doc.id : pat.id}')">Open Direct Messaging</button>
                         `}
                     </div>
                 `;
+
                 container.appendChild(card);
             });
+
         }
 
         function acceptSessionRequest(sessionId) {
@@ -1458,11 +1611,12 @@
                 alert("Session Request accepted successfully! Scheduled into WebDoc EHR.");
                 renderDashboard();
                 renderSessionsList();
-                saveDatabase();
+                saveDatabase()
             }
         }
 
-        function rejectSessionRequest(sessionId) {
+function rejectSessionRequest(sessionId) {
+
             const sess = SESSIONS.find(s => s.id === sessionId);
             if (sess) {
                 sess.status = "Rejected";
@@ -1472,7 +1626,8 @@
             }
         }
 
-        function openSessionBookingModal() {
+function openSessionBookingModal() {
+
             if (!currentAuthUser) return;
 
             const modal = document.getElementById("sessionBookingModal");
@@ -1481,10 +1636,11 @@
             const title = document.getElementById("modalBookingTitle");
             const submitBtn = document.getElementById("modalSubmitBtn");
 
-            select.innerHTML = "";
+    select.innerHTML = "";
 
-            if (currentPortal === "patient") {
-                title.textContent = "Book Consultation Session with Specialist";
+
+            if (currentPortal ==="patient") {
+                title.textContent ="Book Consultation Session with Specialist";
                 selectLabel.textContent = "Select Specialist Doctor:";
                 submitBtn.textContent = "Book Session";
                 DOCTORS.forEach(d => {
@@ -1494,19 +1650,20 @@
                     select.appendChild(opt);
                 });
             } else {
-                title.textContent = "Send Session Request to Assigned Patient";
-                selectLabel.textContent = "Select Assigned Patient:";
-                submitBtn.textContent = "Send Session Request";
 
-                const assignedIds = currentAuthUser.assignedPatientIds || [];
-                const assignedPatients = PATIENTS.filter(p => assignedIds.includes(p.id));
+                title.textContent ="Send Session Request to Assigned Patient";
+                selectLabel.textContent ="Select Assigned Patient:";
+                submitBtn.textContent ="Send Session Request";
+                
+                const assignedIds =currentAuthUser.assignedPatientIds || [];
+                const assignedPatients = PATIENTS.filter(p =>assignedIds.includes(p.id));
 
-                if (assignedPatients.length === 0) {
+                if (assignedPatients.length === 0){
                     alert("You have no assigned patients to send session requests to.");
                     return;
                 }
 
-                assignedPatients.forEach(p => {
+                assignedPatients.forEach(p =>{
                     const opt = document.createElement("option");
                     opt.value = p.id;
                     opt.textContent = `${p.name} (${p.diagnosisShort}) - File: ${p.fileNo}`;
@@ -1523,9 +1680,9 @@
 
         function handleSessionBookingSubmit(e) {
             e.preventDefault();
-            const targetId = document.getElementById("modalTargetSelect").value;
-            const dateVal = document.getElementById("modalSessionDate").value;
-            const timeVal = document.getElementById("modalSessionTime").value;
+            const targetId=document.getElementById("modalTargetSelect").value;
+            const dateVal =document.getElementById("modalSessionDate").value;
+            const timeVal =document.getElementById("modalSessionTime").value;
             const modeVal = document.getElementById("modalSessionMode").value;
             const reasonVal = document.getElementById("modalSessionReason").value;
 
@@ -1533,6 +1690,7 @@
 
             if (currentPortal === "patient") {
                 newSession = {
+
                     id: "session-" + Date.now(),
                     patientId: currentAuthUser.id,
                     doctorId: targetId,
@@ -1543,18 +1701,21 @@
                     mode: modeVal,
                     status: "Confirmed"
                 };
+
             } else {
+
                 newSession = {
                     id: "session-" + Date.now(),
                     patientId: targetId,
                     doctorId: currentAuthUser.id,
-                    requestedBy: "doctor",
-                    date: dateVal,
-                    time: timeVal,
-                    reason: reasonVal,
+                    requestedBy:"doctor",
+                    date:dateVal,
+                    time:timeVal,
+                    reason:reasonVal,
                     mode: modeVal,
-                    status: "Pending Patient Acceptance"
+                    status:"Pending Patient Acceptance"
                 };
+
             }
 
             SESSIONS.unshift(newSession);
@@ -1571,6 +1732,10 @@
             }
         }
 
+
+       
+// RBAC : Patients can view all of their own records across specialists
+// while doctors only can view their patients in assignedPatientIds list.
         function renderReportsList() {
             const container = document.getElementById("reportsListContainer");
             container.innerHTML = "";
@@ -1608,6 +1773,7 @@
                             <h4 class="font-bold text-slate-900 text-sm">${rep.title}</h4>
                             <span class="text-xs text-slate-500">${rep.doctorName} &bull; Patient: <strong>${pat ? pat.name : 'Unknown'}</strong></span>
                         </div>
+
                         <span class="text-xs font-semibold text-slate-400">${rep.date}</span>
                     </div>
 
@@ -1623,11 +1789,15 @@
             });
         }
 
-        async function generateGeminiAiReportSummary() {
+
+      
+
+        async function generateGeminiAiReportSummary(){
             if (!currentAuthUser) return;
 
+
             const outputEl = document.getElementById("geminiAiSummaryOutput");
-            const statusEl = document.getElementById("aiSummaryStatusText");
+            const statusEl =document.getElementById("aiSummaryStatusText");
 
             outputEl.innerHTML = `
                 <div class="py-8 text-center space-y-2">
@@ -1636,35 +1806,35 @@
                     <p class="text-[11px] text-slate-500">Analyzing accessible reports under clinical guardrails...</p>
                 </div>
             `;
-            statusEl.textContent = "Processing LLM API...";
+            statusEl.textContent ="Processing LLM API...";
 
             let reportsText = "";
             let targetSubject = "";
 
-            if (currentPortal === "patient") {
+            if (currentPortal ==="patient") {
                 const myReports = CLINICAL_REPORTS.filter(r => r.patientId === currentAuthUser.id);
                 targetSubject = `Patient ${currentAuthUser.name} (${currentAuthUser.diagnosis})`;
                 reportsText = myReports.map(r => `[Report ${r.date} by ${r.doctorName}]: ${r.content}`).join("\n");
             } else {
-                const assignedIds = currentAuthUser.assignedPatientIds || [];
+                const assignedIds =currentAuthUser.assignedPatientIds || [];
                 const doctorReports = CLINICAL_REPORTS.filter(r => assignedIds.includes(r.patientId));
-                targetSubject = `Attending Doctor ${currentAuthUser.name} for Assigned Patients (${assignedIds.map(id => PATIENTS.find(p => p.id === id)?.name).join(', ')})`;
-                reportsText = doctorReports.map(r => `[Report for Patient ${PATIENTS.find(p => p.id === r.patientId)?.name} on ${r.date} by ${r.doctorName}]: ${r.content}`).join("\n");
+                targetSubject =`Attending Doctor ${currentAuthUser.name} for Assigned Patients (${assignedIds.map(id => PATIENTS.find(p=>p.id===id)?.name).join(', ')})`;
+                reportsText =doctorReports.map(r => `[Report for Patient ${PATIENTS.find(p=>p.id===r.patientId)?.name} on ${r.date} by ${r.doctorName}]: ${r.content}`).join("\n");
             }
 
             const prompt = `You are the WebDoc Telehealth AI Clinical Summarizer. Provide a clean, highly structured, 3-bullet point executive medical digest for ${targetSubject} based ONLY on these clinical records:\n\n${reportsText}\n\nInclude: 1. Primary Diagnosis & Key Biomarkers. 2. Medication / Treatment Titrations. 3. Patient Actionable Recommendations. Keep it simple, practical, and empathetic.`;
 
-            const apiKey = "AQ.Ab8RN6JPSztFNm0v7vxcaT4GRGtny_kk9-Isz2ORYJ_EzKyqpQ";
+            const apiKey = "AQ.Ab8RN6JPSztFNm0v7vxcaT4GRGtny_kk9-Isz2ORYJ_EzKyqpQ"; // i got this api key from google ai studio 
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
             try {
                 const response = await fetch(apiUrl, {
-                    method: 'POST',
+                    method:'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         contents: [{ parts: [{ text: prompt }] }],
                         systemInstruction: {
-                            parts: [{ text: "You are the WebDoc Telehealth AI Clinical Summarizer. Provide a clean, highly structured, 3-bullet point medical digest for webdoc. Based only on these clinical records; which are, 1. Primary Diagnosis & Key Biomarkers. 2. Medication / Treatment Titrations. 3. Patient Actionable Recommendations. Keep it simple, practical, and empathetic." }]
+                            parts: [{ text: "You are the WebDoc Telehealth AI Clinical Summarizer. Provide a clean, highly structured, 3-bullet point medical digest for webdoc. Based only on these clinical records; which are,  1. Primary Diagnosis & Key Biomarkers. 2. Medication / Treatment Titrations. 3. Patient Actionable Recommendations. Keep it simple, practical, and empathetic." }]
                         }
                     })
                 });
@@ -1699,6 +1869,8 @@
             }
         }
 
+
+        
         function renderDirectoryView() {
             const container = document.getElementById("directoryCardsGrid");
             container.innerHTML = "";
@@ -1725,8 +1897,8 @@
                             <p class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded border border-slate-200">${d.hospital}</p>
                         </div>
                         <div class="pt-3 border-t border-slate-200 mt-3 flex gap-2">
-                            <button type="button" class="flex-1 btn btn-sm btn-teal" onclick="openChatWithPeer('${d.id}')">Direct Message</button>
-                            <button type="button" class="flex-1 btn btn-sm btn-outline" onclick="openSessionBookingModal()">Request Session</button>
+                            <button class="flex-1 btn btn-sm btn-teal" onclick="openChatWithPeer('${d.id}')">Direct Message</button>
+                            <button class="flex-1 btn btn-sm btn-outline" onclick="openSessionBookingModal()">Request Session</button>
                         </div>
                     `;
                     container.appendChild(card);
@@ -1765,14 +1937,17 @@
                             </div>
                         </div>
                         <div class="pt-3 border-t border-slate-200 flex gap-2">
-                            <button type="button" class="flex-1 btn btn-sm btn-teal" onclick="openChatWithPeer('${p.id}')">Direct Message</button>
-                            <button type="button" class="flex-1 btn btn-sm btn-outline" onclick="openSessionBookingModal()">Send Session Request</button>
+                            <button class="flex-1 btn btn-sm btn-teal" onclick="openChatWithPeer('${p.id}')">Direct Message</button>
+                            <button class="flex-1 btn btn-sm btn-outline" onclick="openSessionBookingModal()">Send Session Request</button>
                         </div>
                     `;
                     container.appendChild(card);
                 });
             }
         }
+
+
+        
 
         function getChannelKey(patientId, doctorId) {
             return `${patientId}_${doctorId}`;
@@ -1800,10 +1975,11 @@
                 document.getElementById("chatChannelsTitle").textContent = "Attending Doctors Messages";
                 document.getElementById("chatHeaderSubtext").textContent = "Select a doctor to open your dedicated, private chat stream.";
 
+                
                 const myDoctorIds = Array.from(new Set([
                     currentAuthUser.assignedDoctorId,
                     ...SESSIONS.filter(s => s.patientId === currentAuthUser.id).map(s => s.doctorId),
-                    ...DOCTORS.map(d => d.id)
+                    ...DOCTORS.map(d => d.id) // this allows the patient to be able to message any doctor they book a session with 
                 ]));
 
                 if (!activeChatPeerId || !myDoctorIds.includes(activeChatPeerId)) {
@@ -1831,6 +2007,7 @@
                     channelsContainer.appendChild(slot);
                 });
 
+               
                 const currentDoc = DOCTORS.find(d => d.id === activeChatPeerId) || DOCTORS[0];
                 headerInfo.innerHTML = `
                     <div class="w-6 h-6 bg-teal-600 text-white rounded-full font-bold flex items-center justify-center text-[11px]">
@@ -1848,6 +2025,9 @@
                 `;
 
             } else {
+
+
+
                 document.getElementById("chatChannelsTitle").textContent = "Assigned Patient Messages";
                 document.getElementById("chatHeaderSubtext").textContent = "Select an assigned patient to view their individual direct message channel.";
 
@@ -1912,120 +2092,125 @@
 
         function openChatWithPeer(peerId) {
             activeChatPeerId = peerId;
-            switchTab("chat", true);
+            switchTab("chat");
         }
 
-        function canPatientMessageDoctor(patientId, doctorId) {
-            const hasConfirmedSession = SESSIONS.some(
-                s => s.patientId === patientId && s.doctorId === doctorId && s.status === "Confirmed"
-            );
-            const threadKey = getChannelKey(patientId, doctorId);
-            const msgs = DIRECT_CHAT_THREADS[threadKey] || [];
-            const doctorTextedFirst = msgs.some(m => m.role === "doctor");
+// Checks if the patient has a Confirmed session AND the doctor texted first
+function canPatientMessageDoctor(patientId, doctorId) {
+    const hasConfirmedSession = SESSIONS.some(
+        s => s.patientId === patientId && s.doctorId === doctorId && s.status === "Confirmed"
+    );
+    const threadKey = getChannelKey(patientId, doctorId);
+    const msgs = DIRECT_CHAT_THREADS[threadKey] || [];
+    const doctorTextedFirst = msgs.some(m => m.role === "doctor");
 
-            return {
-                allowed: hasConfirmedSession && doctorTextedFirst,
-                hasConfirmedSession,
-                doctorTextedFirst
-            };
-        }
+    return {
+        allowed: hasConfirmedSession && doctorTextedFirst,
+        hasConfirmedSession,
+        doctorTextedFirst
+    };
+}
 
-        function renderChatMessages() {
-            const container = document.getElementById("chatMessagesContainer");
-            const input = document.getElementById("chatInputText");
-            const sendBtn = input.nextElementSibling;
-            container.innerHTML = "";
+function renderChatMessages() {
+    const container = document.getElementById("chatMessagesContainer");
+    const input = document.getElementById("chatInputText");
+    const sendBtn = input.nextElementSibling;
+    container.innerHTML = "";
 
-            const threadKey = getActiveThreadKey();
-            const msgs = DIRECT_CHAT_THREADS[threadKey] || [];
+    const threadKey = getActiveThreadKey();
+    const msgs = DIRECT_CHAT_THREADS[threadKey] || [];
 
-            if (currentPortal === "patient") {
-                const status = canPatientMessageDoctor(currentAuthUser.id, activeChatPeerId);
+    if (currentPortal === "patient") {
+        const status = canPatientMessageDoctor(currentAuthUser.id, activeChatPeerId);
 
-                if (!status.allowed) {
-                    input.disabled = true;
-                    sendBtn.disabled = true;
-                    sendBtn.classList.add("opacity-50", "cursor-not-allowed");
+        if (!status.allowed) {
+            input.disabled = true;
+            sendBtn.disabled = true;
+            sendBtn.classList.add("opacity-50", "cursor-not-allowed");
 
-                    if (!status.hasConfirmedSession) {
-                        input.placeholder = "Chat locked: Book and confirm a session with this doctor first.";
-                    } else {
-                        input.placeholder = "Chat locked: Waiting for the doctor to send the first message...";
-                    }
-                } else {
-                    input.disabled = false;
-                    sendBtn.disabled = false;
-                    sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
-                    input.placeholder = "Type your reply to the doctor...";
-                }
+            if (!status.hasConfirmedSession) {
+                input.placeholder = "Chat locked: Book and confirm a session with this doctor first.";
             } else {
-                input.disabled = false;
-                sendBtn.disabled = false;
-                sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
-                input.placeholder = "Type clinical note or start the consultation chat...";
+                input.placeholder = "Chat locked: Waiting for the doctor to send the first message...";
             }
+        } else {
+            input.disabled = false;
+            sendBtn.disabled = false;
+            sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
+            input.placeholder = "Type your reply to the doctor...";
+        }
+    } else {
+        input.disabled = false;
+        sendBtn.disabled = false;
+        sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        input.placeholder = "Type clinical note or start the consultation chat...";
+    }
 
-            if (msgs.length === 0) {
-                const emptyMsg = currentPortal === "patient"
-                    ? "Chat is locked until you have a confirmed session and your doctor messages you first."
-                    : "Channel ready. Send the first message to unlock this chat for your patient.";
+    if (msgs.length === 0) {
+        const emptyMsg = currentPortal === "patient"
+            ? "Chat is locked until you have a confirmed session and your doctor messages you first."
+            : "Channel ready. Send the first message to unlock this chat for your patient.";
 
-                container.innerHTML = `
+        container.innerHTML = `
                     <div class="text-center py-12 text-slate-400 text-xs">
                         ${emptyMsg}
                     </div>
                 `;
-                return;
-            }
+        return;
+    }
 
-            msgs.forEach(m => {
-                const isSelf = m.senderId === currentAuthUser.id;
-                const row = document.createElement("div");
-                row.className = `message-row ${isSelf ? 'self-msg' : 'peer-msg'}`;
-                row.innerHTML = `
+    msgs.forEach(m => {
+        const isSelf = m.senderId === currentAuthUser.id;
+        const row = document.createElement("div");
+        row.className = `message-row ${isSelf ? 'self-msg' : 'peer-msg'}`;
+        row.innerHTML = `
                     <span class="text-[10px] text-slate-400 mb-0.5">${m.senderName} &bull; ${m.time}</span>
                     <div class="bubble-content">
                         ${sanitizeHTML(m.text)}
                     </div>
                 `;
-                container.appendChild(row);
-            });
+        container.appendChild(row);
+    });
 
-            container.scrollTop = container.scrollHeight;
+    container.scrollTop = container.scrollHeight;
+}
+
+function handleSendMessage(e) {
+    e.preventDefault();
+    const input = document.getElementById("chatInputText");
+    const text = input.value.trim();
+    if (!text || !currentAuthUser) return;
+
+    if (currentPortal === "patient") {
+        const status = canPatientMessageDoctor(currentAuthUser.id, activeChatPeerId);
+        if (!status.allowed) {
+            alert("You can only message this doctor after your session is confirmed and they message you first.");
+            return;
         }
+    }
 
-        function handleSendMessage(e) {
-            e.preventDefault();
-            const input = document.getElementById("chatInputText");
-            const text = input.value.trim();
-            if (!text || !currentAuthUser) return;
+    const threadKey = getActiveThreadKey();
+    if (!DIRECT_CHAT_THREADS[threadKey]) DIRECT_CHAT_THREADS[threadKey] = [];
 
-            if (currentPortal === "patient") {
-                const status = canPatientMessageDoctor(currentAuthUser.id, activeChatPeerId);
-                if (!status.allowed) {
-                    alert("You can only message this doctor after your session is confirmed and they message you first.");
-                    return;
-                }
-            }
+    const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-            const threadKey = getActiveThreadKey();
-            if (!DIRECT_CHAT_THREADS[threadKey]) DIRECT_CHAT_THREADS[threadKey] = [];
+    DIRECT_CHAT_THREADS[threadKey].push({
+        id: "m-" + Date.now(),
+        senderId: currentAuthUser.id,
+        senderName: currentAuthUser.name,
+        role: currentPortal,
+        time: timeNow,
+        text: text
+    });
 
-            const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    input.value = "";
+    renderChatWorkspace();
+    saveDatabase();
+}
 
-            DIRECT_CHAT_THREADS[threadKey].push({
-                id: "m-" + Date.now(),
-                senderId: currentAuthUser.id,
-                senderName: currentAuthUser.name,
-                role: currentPortal,
-                time: timeNow,
-                text: text
-            });
+       
 
-            input.value = "";
-            renderChatWorkspace();
-            saveDatabase();
-        }
+        
 
         function triggerEmergencyModal() {
             document.getElementById("emergencyModal").classList.remove("hidden");
