@@ -434,7 +434,7 @@
     <div class="app-container">
 
 
-        <aside class="sidebar sidebar-closed" id="appSidebar">
+        <aside class="sidebar" id="appSidebar" style="display: none;">
 
             <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl mb-5" id="sidebarProfileCard">
 
@@ -1342,18 +1342,15 @@ async function loadEncryptedDatabase() {
                 }
 
 function showLoginView() {
-
-            document.getElementById("appSidebar").classList.add("sidebar-closed");
-                    document.getElementById("loginView").classList.remove("hidden");
-                    document.getElementById("authenticatedAppViews").classList.add("hidden");
-                    document.getElementById("sidebarProfileCard").innerHTML = `
-                        <div class="text-xs text-slate-500 italic p-1">Please sign in to access portal.</div>
-                    `;
-
-            document.getElementById("sidebarToggleBtn").classList.add("hidden");
-
-                    document.getElementById("sessionBadgeCount").textContent = "0";
-                }
+    document.getElementById("appSidebar").style.display = "none";
+    document.getElementById("sidebarToggleBtn").style.display = "none";
+    document.getElementById("loginView").classList.remove("hidden");
+    document.getElementById("authenticatedAppViews").classList.add("hidden");
+    document.getElementById("sidebarProfileCard").innerHTML = `
+        <div class="text-xs text-slate-500 italic p-1">Please sign in to access portal.</div>
+    `;
+    document.getElementById("sessionBadgeCount").textContent = "0";
+}
 
 
 
@@ -1526,17 +1523,21 @@ function renderSidebarProfile() {
 
 
                 function switchTab(tabId) { /* switching between buttons mechinism */
-                    currentActiveTab = tabId;
-                    document.querySelectorAll(".nav-item").forEach(item => {
-                        if (item.getAttribute("data-tab") === tabId) {
-                            item.classList.add("active");
-                        } else {
-                            item.classList.remove("active");
-                        }
-                       if (window.innerWidth <= 768) {
-            document.getElementById("appSidebar").style.display = "none";
+               
+    currentActiveTab = tabId;
+    document.querySelectorAll(".nav-item").forEach(item => {
+        if (item.getAttribute("data-tab") === tabId) {
+            item.classList.add("active");
+        } 
+        
+        else {
+            item.classList.remove("active");
+        }
+    });
 
-                        }
+    if (window.innerWidth <= 768) {
+        document.getElementById("appSidebar").style.display = "none";
+    }
                     });
 
                     document.querySelectorAll(".content-tab").forEach(sec => sec.classList.remove("active"));
