@@ -106,9 +106,8 @@
             flex-shrink: 0;
         }
 
-            .sidebar.sidebar-closed {
-                display: none !important;
-            }
+            
+            
 
         @media (max-width: 768px) {
             .app-container {
@@ -1322,11 +1321,8 @@ function onLoginSuccess() {
 
             document.getElementById("loginView").classList.add("hidden");
     document.getElementById("authenticatedAppViews").classList.remove("hidden");
-    document.getElementById("sidebarToggleBtn").classList.remove("hidden");
-    if (window.innerWidth > 768) {
-        document.getElementById("appSidebar").classList.remove("sidebar-closed");
-    } else {
-        document.getElementById("appSidebar").classList.add("sidebar-closed");
+    document.getElementById("sidebarToggleBtn").style.display = "inline-flex";
+    document.getElementById("appSidebar").style.display = window.innerWidth > 768 ? "flex" : "none";
     }
             renderAuthHeader();
             renderSidebarProfile();
@@ -1338,7 +1334,11 @@ function onLoginSuccess() {
             renderChatWorkspace();
 }
 function toggleSidebar() {
-    document.getElementById("appSidebar").classList.toggle("sidebar-closed");
+    const sb = document.getElementById("appSidebar");
+    if (!sb) return;
+    const isHidden = window.getComputedStyle(sb).display === "none";
+    sb.style.display = isHidden ? "flex" : "none";
+}
 }
 
 function logout() {
@@ -1397,8 +1397,9 @@ function renderSidebarProfile() {
                 } else {
                     item.classList.remove("active");
                 }
-                if (window.innerWidth <= 768) {
-                    document.getElementById("appSidebar").classList.add("sidebar-closed");
+               if (window.innerWidth <= 768) {
+    document.getElementById("appSidebar").style.display = "none";
+
                 }
             });
 
