@@ -34,7 +34,7 @@
             flex-direction: column;
         }
 
-
+        
 
         /* port swtich (the one to switch between patient - doctor portals) */
         .portal-switcher-bar {
@@ -56,14 +56,13 @@
             background: rgba(255, 255, 255, 0.1);
             color: #94a3b8;
         }
+        .portal-tab-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4);
+        }
 
-            .portal-tab-btn.active {
-                background: var(--primary-color);
-                color: #ffffff;
-                box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4);
-            }
-
-
+       
         .app-header {
             background-color: #ffffff;
             border-bottom: 1px solid var(--border-color);
@@ -107,8 +106,9 @@
             flex-shrink: 0;
         }
 
-
-
+            .sidebar.sidebar-closed {
+                display: none !important;
+            }
 
         @media (max-width: 768px) {
             .app-container {
@@ -123,7 +123,7 @@
                 z-index: 40;
             }
         }
-
+        
 
         .nav-item {
             display: flex;
@@ -141,17 +141,8 @@
             text-align: left;
             transition: all 0.15s ease;
         }
-
-            .nav-item:hover {
-                background-color: #f1f5f9;
-                color: var(--navy-dark);
-            }
-
-            .nav-item.active {
-                background-color: var(--primary-light);
-                color: var(--primary-color);
-                font-weight: 700;
-            }
+        .nav-item:hover { background-color: #f1f5f9; color: var(--navy-dark); }
+        .nav-item.active { background-color: var(--primary-light); color: var(--primary-color); font-weight: 700; }
 
         .main-content {
             flex: 1;
@@ -159,123 +150,44 @@
             padding: 1.5rem 2rem;
         }
 
-        .content-tab {
-            display: none;
-            animation: fadeIn 0.2s ease-in-out;
-        }
+        .content-tab { display: none; animation: fadeIn 0.2s ease-in-out; }
+        .content-tab.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-            .content-tab.active {
-                display: block;
-            }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(4px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-
+       
         .status-pill {
-            display: inline-block;
-            padding: 0.2rem 0.65rem;
-            border-radius: 9999px;
-            font-size: 0.72rem;
-            font-weight: 700;
+            display: inline-block; padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700;
         }
+        .status-confirmed { background-color: #d1fae5; color: #065f46; }
+        .status-pending { background-color: #fef3c7; color: #92400e; }
+        .status-active { background-color: #dbeafe; color: #1e40af; }
+        .status-rejected { background-color: #fee2e2; color: #991b1b; }
 
-        .status-confirmed {
-            background-color: #d1fae5;
-            color: #065f46;
-        }
-
-        .status-pending {
-            background-color: #fef3c7;
-            color: #92400e;
-        }
-
-        .status-active {
-            background-color: #dbeafe;
-            color: #1e40af;
-        }
-
-        .status-rejected {
-            background-color: #fee2e2;
-            color: #991b1b;
-        }
-
-
+  
         .card {
             background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.25rem;
+            border:1px solid var(--border-color);
+            border-radius:12px;
+            padding:1.25rem;
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
         .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.4rem;
-            padding: 0.55rem 1.1rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border-radius: 8px;
-            border: 1px solid transparent;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+            padding: 0.55rem 1.1rem; font-size: 0.85rem; font-weight: 600; border-radius: 8px;
+            border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease;
         }
+        .btn-primary { background-color: var(--primary-color); color: #ffffff; }
+        .btn-primary:hover {background-color: var(--primary-hover); }
+        .btn-outline { background-color: #ffffff; border-color: var(--border-color); color: var(--navy-dark); }
+        .btn-outline:hover { background-color: #f8fafc; border-color: #cbd5e1; }
+        .btn-teal {background-color: #0d9488; color: #ffffff; }
+        .btn-teal:hover { background-color: #0f766e; }
+        .btn-danger { background-color: var(--accent-red); color: #ffffff; }
+        .btn-danger:hover { background-color: #dc2626; }
+        .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.78rem; }
 
-        .btn-primary {
-            background-color: var(--primary-color);
-            color: #ffffff;
-        }
-
-            .btn-primary:hover {
-                background-color: var(--primary-hover);
-            }
-
-        .btn-outline {
-            background-color: #ffffff;
-            border-color: var(--border-color);
-            color: var(--navy-dark);
-        }
-
-            .btn-outline:hover {
-                background-color: #f8fafc;
-                border-color: #cbd5e1;
-            }
-
-        .btn-teal {
-            background-color: #0d9488;
-            color: #ffffff;
-        }
-
-            .btn-teal:hover {
-                background-color: #0f766e;
-            }
-
-        .btn-danger {
-            background-color: var(--accent-red);
-            color: #ffffff;
-        }
-
-            .btn-danger:hover {
-                background-color: #dc2626;
-            }
-
-        .btn-sm {
-            padding: 0.35rem 0.75rem;
-            font-size: 0.78rem;
-        }
-
-
+      
         .chat-workspace {
             background-color: #ffffff;
             border: 1px solid var(--border-color);
@@ -286,53 +198,18 @@
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
             overflow: hidden;
         }
-
         .chat-messages-container {
-            flex: 1;
-            overflow-y: auto;
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            background-color: #fafbfc;
+            flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; background-color: #fafbfc;
         }
-
-        .message-row {
-            display: flex;
-            flex-direction: column;
-            max-width: 75%;
-        }
-
-            .message-row.self-msg {
-                align-self: flex-end;
-                align-items: flex-end;
-            }
-
-            .message-row.peer-msg {
-                align-self: flex-start;
-                align-items: flex-start;
-            }
+        .message-row { display: flex; flex-direction: column; max-width: 75%; }
+        .message-row.self-msg { align-self: flex-end; align-items: flex-end; }
+        .message-row.peer-msg { align-self: flex-start; align-items: flex-start; }
 
         .bubble-content {
-            padding: 0.85rem 1rem;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            line-height: 1.5;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            padding: 0.85rem 1rem; border-radius: 10px; font-size: 0.85rem; line-height: 1.5; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
-
-        .self-msg .bubble-content {
-            background-color: #0d9488;
-            color: #ffffff;
-            border-bottom-right-radius: 2px;
-        }
-
-        .peer-msg .bubble-content {
-            background-color: #ffffff;
-            border: 1px solid var(--border-color);
-            color: var(--navy-dark);
-            border-bottom-left-radius: 2px;
-        }
+        .self-msg .bubble-content { background-color: #0d9488; color: #ffffff; border-bottom-right-radius: 2px; }
+        .peer-msg .bubble-content { background-color: #ffffff; border: 1px solid var(--border-color); color: var(--navy-dark); border-bottom-left-radius: 2px; }
 
         .channel-slot-item {
             padding: 0.65rem 0.75rem;
@@ -341,44 +218,31 @@
             transition: all 0.15s ease;
             border: 1px solid transparent;
         }
-
-            .channel-slot-item:hover {
-                background-color: #f1f5f9;
-            }
-
-            .channel-slot-item.active {
-                background-color: #ccfbf1;
-                border-color: #0d9488;
-            }
+        .channel-slot-item:hover { background-color: #f1f5f9; }
+        .channel-slot-item.active { background-color: #ccfbf1; border-color: #0d9488; }
 
         /* Modal */
         .modal-backdrop {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
+            display: flex; align-items: center; justify-content: center; z-index: 100;
+        }
+        .modal-window {
+            background-color: #ffffff; width: 90%; max-width: 520px; border-radius: 16px; padding: 1.75rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
         }
 
-        .modal-window {
-            background-color: #ffffff;
-            width: 90%;
-            max-width: 520px;
-            border-radius: 16px;
-            padding: 1.75rem;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
+
+     
+
+
+
+
+
     </style>
 </head>
 <body>
 
-
+ 
     <div class="portal-switcher-bar">
         <div class="flex items-center gap-3">
             <span class="font-bold tracking-wide text-teal-400">WebDoc</span>
@@ -396,7 +260,7 @@
         </div>
     </div>
 
-
+ 
     <header class="app-header">
         <div class="flex items-center gap-4">
             <div class="flex items-center gap-3 cursor-pointer" onclick="resetToCurrentPortalDash()">
@@ -417,10 +281,10 @@
             </div>
         </div>
 
-
+        
         <div class="flex items-center gap-3">
             <div id="headerAuthStatus" class="flex items-center gap-2">
-
+              
             </div>
 
             <button class="flex items-center gap-1.5 bg-red-50 text-red-600 border border-red-200 hover:bg-red-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all" onclick="triggerEmergencyModal()">
@@ -433,8 +297,8 @@
 
     <div class="app-container">
 
-
-        <aside class="sidebar" id="appSidebar" style="display: none;">
+      
+        <aside class="sidebar sidebar-closed" id="appSidebar">
 
             <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl mb-5" id="sidebarProfileCard">
 
@@ -478,7 +342,7 @@
         </aside>
 
 
-
+       
         <main class="main-content">
 
             <!-- Loginin view (shwon when loged out) -->
@@ -508,7 +372,7 @@
                     <div class="mt-8 pt-6 border-t border-slate-200">
                         <span class="block text-xs font-bold text-slate-500 mb-3 text-center uppercase tracking-wider">Demo Sign In:</span>
                         <div class="grid grid-cols-2 gap-2" id="quickDemoLoginsContainer">
-
+                            
                         </div>
                     </div>
                 </div>
@@ -517,7 +381,7 @@
 
             <!-- POtrtal tabs -->
             <div id="authenticatedAppViews">
-
+                
                 <!-- botton one : DASHBOARD  -->
                 <section id="tab-dashboard" class="content-tab active">
                     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -600,7 +464,7 @@
                                 <button class="text-xs font-bold text-teal-600 hover:underline" onclick="switchTab('appointments')">View All</button>
                             </div>
                             <div id="dashSessionsPreview" class="space-y-3">
-
+                               
                             </div>
                         </div>
 
@@ -610,7 +474,7 @@
                                 <span class="status-pill status-active" id="dashSnapshotTag">Active</span>
                             </div>
                             <div class="space-y-3 text-xs text-slate-700 mb-6" id="dashClinicalProfileSnapshot">
-
+                              
                             </div>
                             <div class="pt-4 border-t border-slate-200">
                                 <button class="w-full btn btn-sm btn-teal" onclick="switchTab('reports')">Run "Gemini" AI Report Summary</button> <!-- i used gemini ai to add the ai summuizer and got the api key from gemini-->
@@ -632,29 +496,29 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="sessionsGridContainer">
-
+                      
                     </div>
                 </section>
 
 
-                <!-- button three: medicial reports and live ai summary   -->
-
+                <!-- button three: medicial reports and live ai summary   --> 
+                
                 <section id="tab-reports" class="content-tab">
                     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                         <div>
 
                             <h2 class="text-2xl font-bold text-slate-900" id="reportsPageTitle">Medical Reports & AI Report Summarization</h2>
-
+                           
                             <p class="text-sm text-slate-500 mt-0.5" id="reportsPageSub">Protected patient records infused with real-time Gemini API summarization.</p>
                         </div>
                         <button class="btn btn-primary bg-gradient-to-r from-purple-600 to-teal-600 border-none shadow-md" onclick="generateGeminiAiReportSummary()">
-
+                           
                             Run AI Report Analysis
                         </button>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
+                       
                         <div class="lg:col-span-7 space-y-4">
                             <div class="flex items-center justify-between mb-2">
                                 <h3 class="font-bold text-slate-900" id="reportsListHeading">Clinical Reports Access</h3>
@@ -662,11 +526,11 @@
                             </div>
 
                             <div id="reportsListContainer" class="space-y-4">
-
+                               
                             </div>
                         </div>
 
-
+                      
                         <aside class="lg:col-span-5 sticky top-24">
                             <div class="bg-gradient-to-b from-white to-blue-50/50 border border-blue-200 rounded-2xl p-5 shadow-lg">
                                 <div class="flex items-center justify-between pb-3 border-b border-blue-100 mb-4">
@@ -704,38 +568,38 @@
                     </div>
 
                     <div class="chat-workspace">
-
+                     
                         <div class="bg-slate-50 border-r border-slate-200 p-3.5 flex flex-col justify-between overflow-y-auto">
                             <div>
                                 <h4 class="font-bold text-[11px] uppercase text-slate-400 tracking-wider mb-2.5" id="chatChannelsTitle">
                                     Direct Message Channels
                                 </h4>
                                 <div class="space-y-1.5" id="chatChannelSlotsContainer">
-
+                                   
                                 </div>
                             </div>
 
                             <div class="p-3 bg-slate-100 rounded-xl text-xs space-y-1.5 border border-slate-200 mt-4">
                                 <h5 class="font-bold text-slate-800 text-[11px] uppercase tracking-wider">File Context</h5>
                                 <div id="chatSidebarContextDetails" class="space-y-1 text-slate-600 text-[11px]">
-
+                                  
                                 </div>
                             </div>
                         </div>
 
                         <!-- here starts the main messaging area -->
                         <div class="flex flex-col bg-white">
-
+                          
                             <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center text-xs text-slate-700">
                                 <div class="flex items-center gap-2" id="chatActiveHeaderInfo">
-
+                                  
                                 </div>
-
+                               
                             </div>
 
-
+                           
                             <div class="chat-messages-container" id="chatMessagesContainer">
-
+                               
                             </div>
 
                             <form onsubmit="handleSendMessage(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
@@ -756,7 +620,7 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="directoryCardsGrid">
-
+                       
                     </div>
                 </section>
             </div>
@@ -775,6 +639,7 @@
                 <div id="modalTargetUserGroup">
                     <label class="block text-xs font-bold text-slate-700 mb-1" id="modalTargetSelectLabel">Select Specialist Doctor:</label>
                     <select id="modalTargetSelect" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none">
+                      
                     </select>
                 </div>
 
@@ -792,7 +657,7 @@
                             <option value="09:30 AM">09:30 AM</option>
 
                             <option value="11:00 AM" selected>11:00 AM</option>
-                            <option value="02:15 PM">02:15 PM</option>
+                           <option value="02:15 PM">02:15 PM</option>
                             <option value="04:30 PM">04:30 PM</option>
                             <option value="05:00 PM">05:00 PM</option>
                             <option value="06:15 PM">06:15 PM</option>
@@ -818,7 +683,7 @@
                 </div>
 
                 <p class="text-[11px] text-amber-700 bg-amber-50 p-2.5 rounded-lg border border-amber-200" id="modalWorkflowNotice">
-                    Doctor requests remain in 'Pending Patient Acceptance' until accepted by the patient.
+                     Doctor requests remain in 'Pending Patient Acceptance' until accepted by the patient.
                 </p>
 
                 <div class="flex justify-end gap-2 pt-2">
@@ -870,1500 +735,1497 @@
 
 This is the starting of the javascript code which is the main logic of the whole application and the main logic of the whole platform, i have added the comments in the code to make it easier to understand, i have also added some of the research and references which i have used to make this project and also to make it more realistic and also to make it more secure and also to make it more user friendly and also to make it more accessible for the users.
 * WebDoc Telehealth Platform - Core Application & Security Logic
-* Architecture: Standalone Dual-Portal SPA (this is the demo which helps accessing and swtiching easier for explaining, and so as a "final" interface is also accessable.
+* Architecture: Standalone Dual-Portal SPA (this is the demo which helps accessing and swtiching easier for explaining, and so as a "final" interface is also accessable. 
 * Security: Role-Based Access Control (RBAC), AES-256-GCM storage encryption,
 * PBKDF2-SHA256 key derivation, XSS output sanitization, and state-locked messaging.
 */
 
-                /*
-                 for the data added in the website i have put 6 patients and 6 doctors aling with their info ofc, which i have made a research about and also used the link and websites which prof sarah proivided me in one of our office meetings, i have added a diagnosis (BMD) one of the illness i have usedon a character in my personal writing which i have so much inforamtion abt  */
+        /* 
+         for the data added in the website i have put 6 patients and 6 doctors aling with their info ofc, which i have made a research about and also used the link and websites which prof sarah proivided me in one of our office meetings, i have added a diagnosis (BMD) one of the illness i have usedon a character in my personal writing which i have so much inforamtion abt  */
 
-                const PATIENTS = [
-                    {
-                        id: "patient-1",
-                        email: "lance@webdoc.com",
-                        password: "lance@8181", /* the passwords used here are not real */
-                        name: "Lance Savino",
-                        age: 21,
-                        gender: "Male",
-                        fileNo: "WD-9021",
-                        diagnosis: "Becker Muscular Dystrophy (BMD)",
-                        diagnosisShort: "BMD",
-                        assignedDoctorId: "doc-1",
-                        vitals: "BP: 115/75 mmHg | HR: 72 bpm | SpO2: 98%",
-                        allergies: "Penicillin",
-                        bloodGroup: "O+",
-                        chronicNotes: "Mild proximal muscle weakness, morning dizziness following recent dosage adjustment.",
-                        activeMeds: "Prednisolone 20mg daily, CoQ10 200mg, Vitamin D3 2000 IU",
-                        hospitalCenter: "Dallah Hospital / King Faisal Medical Network"
-                    },
-                    {
-                        id: "patient-2",
-                        email: "tariq@webdoc.com",
-                        password: "tariq@8181",
-                        name: "Tariq Al-Ghamdi",
-                        age: 54,
-                        gender: "Male",
-                        fileNo: "WD-8832",
-                        diagnosis: "Type 2 Diabetes Mellitus & Stage 1 HTN",
-                        diagnosisShort: "T2DM / HTN",
-                        assignedDoctorId: "doc-3",
-                        vitals: "BP: 138/86 mmHg | Fasting:168 mg/dL | HbA1c:8.1%",
-                        allergies: "Sulfa drugs",
-                        bloodGroup: "A+",
-                        chronicNotes: "Post-prandial blood sugar spikes and mild gastrointestinal nausea after increasing Metformin dosage.",
-                        activeMeds: "Metformin 1000mg BID, Amlodipine 5mg daily",
-                        hospitalCenter: "King Faisal Health Telehealth Wing"
-                    },
-                    {
-                        id: "patient-3",
-                        email: "fatima@webdoc.com",
-                        password: "fatima@8181",
-                        name: "Fatima Al-Zahrani",
-                        age: 38,
-                        gender: "Female",
-                        fileNo: "WD-7641",
-                        diagnosis: "Severe Rheumatoid Arthritis",
-                        diagnosisShort: "Rheumatoid Arthritis",
-                        assignedDoctorId: "doc-4",
-                        vitals: "ESR:42 mm/hr | CRP:18 mg/L | Pain Score:6/10",
-                        allergies: "NSAID hypersensitivity",
-                        bloodGroup: "B+",
-                        chronicNotes: "Persistent bilateral wrist pain and morning joint stiffness lasting over 45 minutes.",
-                        activeMeds: "Adalimumab 40mg bi-weekly, Methotrexate 15mg weekly, Folic Acid",
-                        hospitalCenter: "ProCare Hospital Joint Center"
-                    },
-                    {
-                        id: "patient-4",
-                        email: "salem@webdoc.com",
-                        password: "salem@8181",
-                        name: "Salem Al-Dossary",
-                        age: 35,
-                        gender: "Male",
-                        fileNo: "WD-6190",
-                        diagnosis: "COPD & Moderate Persistent Asthma",
-                        diagnosisShort: "COPD / Asthma",
-                        assignedDoctorId: "doc-5",
-                        vitals: "SpO2: 94% (Room Air) | FEV1: 64% predicted",
-                        allergies: "Aspirin",
-                        bloodGroup: "O-",
-                        chronicNotes: "Exertional dyspnea and nighttime cough during seasonal dust weather.",
-                        activeMeds: "Tiotropium 18mcg daily, Budesonide/Formoterol 160/4.5mcg BID",
-                        hospitalCenter: "Riyadh Care Pulmonary Center"
-                    },
-                    {
-                        id: "patient-5",
-                        email: "noura@webdoc.com",
-                        password: "noura@8181",
-                        name: "Noura Al-Mutairi",
-                        age: 29,
-                        gender: "Female",
-                        fileNo: "WD-5423",
-                        diagnosis: "Hashimoto's Thyroiditis & Iron Deficiency",
-                        diagnosisShort: "Hypothyroidism",
-                        assignedDoctorId: "doc-6",
-                        vitals: "TSH: 6.8 mIU/L | Free T4: 0.9 ng/dL | Ferritin: 12 ng/mL",
-                        allergies: "None known",
-                        bloodGroup: "AB+",
-                        chronicNotes: "Chronic mental fatigue, brain fog, and cold intolerance.",
-                        activeMeds: "Levothyroxine 75mcg fasting, Ferrous Fumarate 200mg daily",
-                        hospitalCenter: "WebDoc Primary Health Clinic"
-                    },
-                    {
-                        id: "patient-6",
-                        email: "khalid@webdoc.com",
-                        password: "khalid@8181",
-                        name: "Khalid Al-Otaibi",
-                        age: 47,
-                        gender: "Male",
-                        fileNo: "WD-4019",
-                        diagnosis: "Coronary Artery Disease (Post-LAD Stent)",
-                        diagnosisShort: "CAD Post-PCI",
-                        assignedDoctorId: "doc-2",
-                        vitals: "BP: 122/78 mmHg | Resting HR: 64 bpm | LDL: 68 mg/dL",
-                        allergies: "Codeine",
-                        bloodGroup: "A-",
-                        chronicNotes: "3-month post-angioplasty follow-up, inquiring about increasing walking tolerance.",
-                        activeMeds: "Ticagrelor 90mg BID, Aspirin 81mg, Rosuvastatin 20mg",
-                        hospitalCenter: "Prince Sultan Cardiac Center"
-                    }
-                ];
-
-                const DOCTORS = [
-                    {
-                        id: "doc-1",
-                        email: "fahad@webdoc.com",
-                        password: "fahad@6565",
-                        name: "Dr. Fahad Al-Khamis", /* doc fahad is one of the best doctors that have cared for  me and directed  me to other good doctors that help with my own persona case which is why decided to use his name in my project. */
-                        title: "Consultant Neurologist & Neurophysiology",
-                        specialty: "Neurology",
-                        hospital: "King Faisal Specialist Hospital", /*  this is really where he works */
-                        avatarInitials: "DF",
-                        assignedPatientIds: ["patient-1"]
-                    },
-                    {
-                        id: "doc-2",
-                        email: "sara@webdoc.com",
-                        password: "sara@8181",
-                        name: "Dr. Sara Al-Mansoor",
-                        title: "Consultant Interventional Cardiologist",
-                        specialty: "Cardiology",
-                        hospital: "Prince Sultan Cardiac Center",
-                        avatarInitials: "SM",
-                        assignedPatientIds: ["patient-6"]
-                    },
-                    {
-                        id: "doc-3",
-                        email: "youssef@webdoc.com",
-                        password: "youssef@1010",
-                        name: "Dr. Youssef Al-Qasim",
-                        title: "Consultant Endocrinologist & Diabetologist",
-                        specialty: "Endocrinology",
-                        hospital: "Dallah Hospital Telehealth Wing",
-                        avatarInitials: "YQ",
-                        assignedPatientIds: ["patient-2"]
-                    },
-                    {
-                        id: "doc-4",
-                        email: "reem@webdoc.com",
-                        password: "reem@8989",
-                        name: "Dr. Reem Al-Khatib",
-                        title: "Consultant Rheumatologist",
-                        specialty: "Rheumatology",
-                        hospital: "ProCare Hospital Joint Center",
-                        avatarInitials: "RK",
-                        assignedPatientIds: ["patient-3"]
-                    },
-                    {
-                        id: "doc-5",
-                        email: "omar@webdoc.com",
-                        password: "omar@0101",
-                        name: "Dr. Omar Al-Shehri",
-                        title: "Consultant Pulmonologist",
-                        specialty: "Pulmonology",
-                        hospital: "Riyadh Care Hospital",
-                        avatarInitials: "OS",
-                        assignedPatientIds: ["patient-4"]
-                    },
-                    {
-                        id: "doc-6",
-                        email: "mona@webdoc.com",
-                        password: "mona@4545",
-                        name: "Dr. Mona Al-Bishi",
-                        title: "Consultant Family & Internal Medicine",
-                        specialty: "Internal Medicine",
-                        hospital: "WebDoc Primary Care Clinic",
-                        avatarInitials: "MB",
-                        assignedPatientIds: ["patient-5"]
-                    }
-                ];
-
-
-let SESSIONS = [
-
-
+        const PATIENTS = [
             {
+                id: "patient-1",
+                email: "lance@webdoc.com",
+                password: "lance@8181", /* the passwords used here are not real */
+                name: "Lance Savino",
+                age: 21,
+                gender: "Male",
+                fileNo: "WD-9021",
+                diagnosis: "Becker Muscular Dystrophy (BMD)",
+                diagnosisShort: "BMD",
+                assignedDoctorId: "doc-1",
+                vitals: "BP: 115/75 mmHg | HR: 72 bpm | SpO2: 98%",
+                allergies: "Penicillin",
+                bloodGroup: "O+",
+                chronicNotes: "Mild proximal muscle weakness, morning dizziness following recent dosage adjustment.",
+                activeMeds: "Prednisolone 20mg daily, CoQ10 200mg, Vitamin D3 2000 IU",
+                hospitalCenter: "Dallah Hospital / King Faisal Medical Network"
+            },
+            {
+                id: "patient-2",
+                email: "tariq@webdoc.com",
+                password: "tariq@8181",
+                name: "Tariq Al-Ghamdi",
+                age: 54,
+                gender: "Male",
+                fileNo: "WD-8832",
+                diagnosis: "Type 2 Diabetes Mellitus & Stage 1 HTN",
+                diagnosisShort: "T2DM / HTN",
+                assignedDoctorId: "doc-3",
+                vitals: "BP: 138/86 mmHg | Fasting:168 mg/dL | HbA1c:8.1%",
+                allergies: "Sulfa drugs",
+                bloodGroup: "A+",
+                chronicNotes: "Post-prandial blood sugar spikes and mild gastrointestinal nausea after increasing Metformin dosage.",
+                activeMeds: "Metformin 1000mg BID, Amlodipine 5mg daily",
+                hospitalCenter: "King Faisal Health Telehealth Wing"
+            },
+            {
+                id: "patient-3",
+                email: "fatima@webdoc.com",
+                password: "fatima@8181",
+                name: "Fatima Al-Zahrani",
+                age: 38,
+                gender: "Female",
+                fileNo: "WD-7641",
+                diagnosis: "Severe Rheumatoid Arthritis",
+                diagnosisShort: "Rheumatoid Arthritis",
+                assignedDoctorId: "doc-4",
+                vitals: "ESR:42 mm/hr | CRP:18 mg/L | Pain Score:6/10",
+                allergies: "NSAID hypersensitivity",
+                bloodGroup: "B+",
+                chronicNotes: "Persistent bilateral wrist pain and morning joint stiffness lasting over 45 minutes.",
+                activeMeds: "Adalimumab 40mg bi-weekly, Methotrexate 15mg weekly, Folic Acid",
+                hospitalCenter: "ProCare Hospital Joint Center"
+            },
+            {
+                id: "patient-4",
+                email: "salem@webdoc.com",
+                password: "salem@8181",
+                name: "Salem Al-Dossary",
+                age: 35,
+                gender: "Male",
+                fileNo: "WD-6190",
+                diagnosis: "COPD & Moderate Persistent Asthma",
+                diagnosisShort: "COPD / Asthma",
+                assignedDoctorId: "doc-5",
+                vitals: "SpO2: 94% (Room Air) | FEV1: 64% predicted",
+                allergies: "Aspirin",
+                bloodGroup: "O-",
+                chronicNotes: "Exertional dyspnea and nighttime cough during seasonal dust weather.",
+                activeMeds: "Tiotropium 18mcg daily, Budesonide/Formoterol 160/4.5mcg BID",
+                hospitalCenter: "Riyadh Care Pulmonary Center"
+            },
+            {
+                id: "patient-5",
+                email: "noura@webdoc.com",
+                password: "noura@8181",
+                name: "Noura Al-Mutairi",
+                age: 29,
+                gender: "Female",
+                fileNo: "WD-5423",
+                diagnosis: "Hashimoto's Thyroiditis & Iron Deficiency",
+                diagnosisShort: "Hypothyroidism",
+                assignedDoctorId: "doc-6",
+                vitals: "TSH: 6.8 mIU/L | Free T4: 0.9 ng/dL | Ferritin: 12 ng/mL",
+                allergies: "None known",
+                bloodGroup: "AB+",
+                chronicNotes: "Chronic mental fatigue, brain fog, and cold intolerance.",
+                activeMeds: "Levothyroxine 75mcg fasting, Ferrous Fumarate 200mg daily",
+                hospitalCenter: "WebDoc Primary Health Clinic"
+            },
+            {
+                id: "patient-6",
+                email: "khalid@webdoc.com",
+                password: "khalid@8181",
+                name: "Khalid Al-Otaibi",
+                age: 47,
+                gender: "Male",
+                fileNo: "WD-4019",
+                diagnosis: "Coronary Artery Disease (Post-LAD Stent)",
+                diagnosisShort: "CAD Post-PCI",
+                assignedDoctorId: "doc-2",
+                vitals: "BP: 122/78 mmHg | Resting HR: 64 bpm | LDL: 68 mg/dL",
+                allergies: "Codeine",
+                bloodGroup: "A-",
+                chronicNotes: "3-month post-angioplasty follow-up, inquiring about increasing walking tolerance.",
+                activeMeds: "Ticagrelor 90mg BID, Aspirin 81mg, Rosuvastatin 20mg",
+                hospitalCenter: "Prince Sultan Cardiac Center"
+            }
+        ];
 
-                        id: "session-101",
-                        patientId: "patient-1",
-                        doctorId: "doc-1",
-                        requestedBy: "doctor",
-                        date: "2026-11-20",
-                        time: "10:30 AM",
-                        reason: "Follow-up on Prednisolone dose escalation and morning dizziness.",
-                        mode: "Secure Chat (WebDoc)",
-                        status: "Pending Patient Acceptance"
-                    },
-                    {
-                        id: "session-102",
-                        patientId: "patient-2",
-                        doctorId: "doc-3",
-                        requestedBy: "doctor",
-                        date: "2026-11-22",
-                        time: "02:00 PM",
-                        reason: "Review fasting blood sugar logs & GI tolerance to Metformin.",
-                        mode: "Secure Chat (WebDoc)",
-                        status: "Confirmed"
-                    },
-                    {
-                        id: "session-103",
-                        patientId: "patient-3",
-                        doctorId: "doc-4",
-                        requestedBy: "patient",
-                        date: "2026-11-25",
-                        time: "11:15 AM",
-                        reason: "Biologic therapy injection cycle review and wrist stiffness.",
-                        mode: "Priority Video Consultation",
-                        status: "Confirmed"
-                    }
-                ];
+        const DOCTORS = [
+            {
+                id: "doc-1",
+                email: "fahad@webdoc.com",
+                password: "fahad@6565",
+                name: "Dr. Fahad Al-Khamis", /* doc fahad is one of the best doctors that have cared for  me and directed  me to other good doctors that help with my own persona case which is why decided to use his name in my project. */
+                title: "Consultant Neurologist & Neurophysiology",
+                specialty: "Neurology",
+                hospital: "King Faisal Specialist Hospital", /*  this is really where he works */
+                avatarInitials: "DF",
+                assignedPatientIds: ["patient-1"]
+            },
+            {
+                id: "doc-2",
+                email: "sara@webdoc.com",
+                password: "sara@8181",
+                name: "Dr. Sara Al-Mansoor",
+                title: "Consultant Interventional Cardiologist",
+                specialty: "Cardiology",
+                hospital: "Prince Sultan Cardiac Center",
+                avatarInitials: "SM",
+                assignedPatientIds: ["patient-6"]
+            },
+            {
+                id: "doc-3",
+                email: "youssef@webdoc.com",
+                password: "youssef@1010",
+                name: "Dr. Youssef Al-Qasim",
+                title: "Consultant Endocrinologist & Diabetologist",
+                specialty: "Endocrinology",
+                hospital: "Dallah Hospital Telehealth Wing",
+                avatarInitials: "YQ",
+                assignedPatientIds: ["patient-2"]
+            },
+            {
+                id: "doc-4",
+                email: "reem@webdoc.com",
+                password: "reem@8989",
+                name: "Dr. Reem Al-Khatib",
+                title: "Consultant Rheumatologist",
+                specialty: "Rheumatology",
+                hospital: "ProCare Hospital Joint Center",
+                avatarInitials: "RK",
+                assignedPatientIds: ["patient-3"]
+            },
+            {
+                id: "doc-5",
+                email: "omar@webdoc.com",
+                password: "omar@0101",
+                name: "Dr. Omar Al-Shehri",
+                title: "Consultant Pulmonologist",
+                specialty: "Pulmonology",
+                hospital: "Riyadh Care Hospital",
+                avatarInitials: "OS",
+                assignedPatientIds: ["patient-4"]
+            },
+            {
+                id: "doc-6",
+                email: "mona@webdoc.com",
+                password: "mona@4545",
+                name: "Dr. Mona Al-Bishi",
+                title: "Consultant Family & Internal Medicine",
+                specialty: "Internal Medicine",
+                hospital: "WebDoc Primary Care Clinic",
+                avatarInitials: "MB",
+                assignedPatientIds: ["patient-5"]
+            }
+        ];
 
-                // CLINICAL REPORTS
-                const CLINICAL_REPORTS = [
-                    {
-                        id: "rep-101",
-                        patientId: "patient-1",
-                        doctorId: "doc-1",
-                        doctorName: "Dr. Fahad Al-Khamis (Neurology)",
-                        date: "September 18, 2026",
-                        title: "Neuromuscular Evaluation & Steroid Dose Follow-Up",
-                        content: "Patient Lance reviewed for chronic muscle fatigue. Creatine Kinase (CK) elevated (840 U/L), consistent with BMD diagnosis. Titrated Prednisolone up to 20mg/day. Advised to monitor postural dizziness.",
-                        tags: ["Neurology", "Steroid Titration", "CK: 840 U/L"]
-                    },
-                    {
-                        id: "rep-102",
-                        patientId: "patient-1",
-                        doctorId: "doc-6",
-                        doctorName: "Dr. Mona Al-Bishi (Internal Medicine)",
-                        date: "August 24, 2026",
-                        title: "Routine Biochemical Screening & Vitals Audit",
-                        content: "General wellness follow-up. Blood pressure sitting: 115/75 mmHg. Serum 25-OH Vitamin D low at 18 ng/mL; started on oral Vitamin D3 2000 IU. Reminded patient to report any syncope.",
-                        tags: ["Primary Care", "Vitamin D Deficiency", "Normotensive"]
-                    },
-                    {
-                        id: "rep-103",
-                        patientId: "patient-1",
-                        doctorId: "doc-2",
-                        doctorName: "Dr. Sara Al-Mansoor (Cardiology)",
-                        date: "June 12, 2026",
-                        title: "Annual Dystrophinopathy Cardiac Screening (Echo)",
-                        content: "Transthoracic echocardiogram performed for baseline clearance in BMD. Left ventricular ejection fraction (LVEF) preserved at 58%. No evidence of dilated cardiomyopathy.",
-                        tags: ["Cardiology Screening", "Echo Normal", "LVEF 58%"]
-                    },
-                    {
-                        id: "rep-201",
-                        patientId: "patient-2",
-                        doctorId: "doc-3",
-                        doctorName: "Dr. Youssef Al-Qasim (Endocrinology)",
-                        date: "September 10, 2026",
-                        title: "Diabetic Glycemic Control Consultation",
-                        content: "HbA1c checked at 8.1%. Patient reports mild nausea when taking Metformin 1000mg. Recommended taking dose strictly after meals. If fasting sugars stay >150 mg/dL, add SGLT2 inhibitor.",
-                        tags: ["Endocrinology", "HbA1c 8.1%", "Metformin GI Tolerance"]
-                    },
-                    {
-                        id: "rep-301",
-                        patientId: "patient-3",
-                        doctorId: "doc-4",
-                        doctorName: "Dr. Reem Al-Khatib (Rheumatology)",
-                        date: "September 15, 2026",
-                        title: "Biologic Therapy Review - Adalimumab Cycle",
-                        content: "ESR 42 mm/hr and CRP 18 mg/L. Patient reports joint stiffness improved from 2 hours to 45 minutes in the morning. Advised liver function test in 4 weeks.",
-                        tags: ["Rheumatology", "Biologic Therapy", "ESR/CRP Monitored"]
-                    },
-                    {
-                        id: "rep-401",
-                        patientId: "patient-4",
-                        doctorId: "doc-5",
-                        doctorName: "Dr. Omar Al-Shehri (Pulmonology)",
-                        date: "September 02, 2026",
-                        title: "Spirometry & Inhaler Compliance Audit",
-                        content: "FEV1 64% predicted with partial reversibility. Experiencing seasonal wheeze. Emphasized using spacer with Budesonide inhaler to prevent oral thrush.",
-                        tags: ["Pulmonology", "Spirometry", "Spacer Required"]
-                    },
-                    {
-                        id: "rep-501",
-                        patientId: "patient-5",
-                        doctorId: "doc-6",
-                        doctorName: "Dr. Mona Al-Bishi (Internal Medicine)",
-                        date: "September 12, 2026",
-                        title: "Thyroid & Hematology Workup",
-                        content: "TSH elevated at 6.8 mIU/L. Serum ferritin low at 12 ng/mL. Increased Levothyroxine from 50mcg to 75mcg. Iron supplements initiated.",
-                        tags: ["Thyroid Titration", "TSH 6.8", "Iron Deficiency"]
-                    },
-                    {
-                        id: "rep-601",
-                        patientId: "patient-6",
-                        doctorId: "doc-2",
-                        doctorName: "Dr. Sara Al-Mansoor (Cardiology)",
-                        date: "September 20, 2026",
-                        title: "Post-PCI Stent Surveillance & Dual Antiplatelet Therapy",
-                        content: "LAD drug-eluting stent in place. Patient is compliant with Ticagrelor and Aspirin without bleeding episodes. Advised gradual increase in walking.",
-                        tags: ["Post-PCI", "Dual Antiplatelet", "Cardiac Rehab"]
-                    }
-                ]
+        
+let SESSIONS = [
+        
+
+    {
+
+                id: "session-101",
+                patientId: "patient-1",
+                doctorId: "doc-1",
+                requestedBy: "doctor",
+                date: "2026-11-20",
+                time: "10:30 AM",
+                reason: "Follow-up on Prednisolone dose escalation and morning dizziness.",
+                mode: "Secure Chat (WebDoc)",
+                status: "Pending Patient Acceptance"
+            },
+            {
+                id: "session-102",
+                patientId: "patient-2",
+                doctorId: "doc-3",
+                requestedBy: "doctor",
+                date: "2026-11-22",
+                time: "02:00 PM",
+                reason: "Review fasting blood sugar logs & GI tolerance to Metformin.",
+                mode: "Secure Chat (WebDoc)",
+                status: "Confirmed"
+            },
+            {
+                id: "session-103",
+                patientId: "patient-3",
+                doctorId: "doc-4",
+                requestedBy: "patient",
+                date: "2026-11-25",
+                time: "11:15 AM",
+                reason: "Biologic therapy injection cycle review and wrist stiffness.",
+                mode: "Priority Video Consultation",
+                status: "Confirmed"
+            }
+        ];
+
+        // CLINICAL REPORTS
+        const CLINICAL_REPORTS = [
+            {
+                id: "rep-101",
+                patientId: "patient-1",
+                doctorId: "doc-1",
+                doctorName: "Dr. Fahad Al-Khamis (Neurology)",
+                date: "September 18, 2026",
+                title: "Neuromuscular Evaluation & Steroid Dose Follow-Up",
+                content: "Patient Lance reviewed for chronic muscle fatigue. Creatine Kinase (CK) elevated (840 U/L), consistent with BMD diagnosis. Titrated Prednisolone up to 20mg/day. Advised to monitor postural dizziness.",
+                tags: ["Neurology", "Steroid Titration", "CK: 840 U/L"]
+            },
+            {
+                id: "rep-102",
+                patientId: "patient-1",
+                doctorId: "doc-6",
+                doctorName: "Dr. Mona Al-Bishi (Internal Medicine)",
+                date: "August 24, 2026",
+                title: "Routine Biochemical Screening & Vitals Audit",
+                content: "General wellness follow-up. Blood pressure sitting: 115/75 mmHg. Serum 25-OH Vitamin D low at 18 ng/mL; started on oral Vitamin D3 2000 IU. Reminded patient to report any syncope.",
+                tags: ["Primary Care", "Vitamin D Deficiency", "Normotensive"]
+            },
+            {
+                id: "rep-103",
+                patientId: "patient-1",
+                doctorId: "doc-2",
+                doctorName: "Dr. Sara Al-Mansoor (Cardiology)",
+                date: "June 12, 2026",
+                title: "Annual Dystrophinopathy Cardiac Screening (Echo)",
+                content: "Transthoracic echocardiogram performed for baseline clearance in BMD. Left ventricular ejection fraction (LVEF) preserved at 58%. No evidence of dilated cardiomyopathy.",
+                tags: ["Cardiology Screening", "Echo Normal", "LVEF 58%"]
+            },
+            {
+                id: "rep-201",
+                patientId: "patient-2",
+                doctorId: "doc-3",
+                doctorName: "Dr. Youssef Al-Qasim (Endocrinology)",
+                date: "September 10, 2026",
+                title: "Diabetic Glycemic Control Consultation",
+                content: "HbA1c checked at 8.1%. Patient reports mild nausea when taking Metformin 1000mg. Recommended taking dose strictly after meals. If fasting sugars stay >150 mg/dL, add SGLT2 inhibitor.",
+                tags: ["Endocrinology", "HbA1c 8.1%", "Metformin GI Tolerance"]
+            },
+            {
+                id: "rep-301",
+                patientId: "patient-3",
+                doctorId: "doc-4",
+                doctorName: "Dr. Reem Al-Khatib (Rheumatology)",
+                date: "September 15, 2026",
+                title: "Biologic Therapy Review - Adalimumab Cycle",
+                content: "ESR 42 mm/hr and CRP 18 mg/L. Patient reports joint stiffness improved from 2 hours to 45 minutes in the morning. Advised liver function test in 4 weeks.",
+                tags: ["Rheumatology", "Biologic Therapy", "ESR/CRP Monitored"]
+            },
+            {
+                id: "rep-401",
+                patientId: "patient-4",
+                doctorId: "doc-5",
+                doctorName: "Dr. Omar Al-Shehri (Pulmonology)",
+                date: "September 02, 2026",
+                title: "Spirometry & Inhaler Compliance Audit",
+                content: "FEV1 64% predicted with partial reversibility. Experiencing seasonal wheeze. Emphasized using spacer with Budesonide inhaler to prevent oral thrush.",
+                tags: ["Pulmonology", "Spirometry", "Spacer Required"]
+            },
+            {
+                id: "rep-501",
+                patientId: "patient-5",
+                doctorId: "doc-6",
+                doctorName: "Dr. Mona Al-Bishi (Internal Medicine)",
+                date: "September 12, 2026",
+                title: "Thyroid & Hematology Workup",
+                content: "TSH elevated at 6.8 mIU/L. Serum ferritin low at 12 ng/mL. Increased Levothyroxine from 50mcg to 75mcg. Iron supplements initiated.",
+                tags: ["Thyroid Titration", "TSH 6.8", "Iron Deficiency"]
+            },
+            {
+                id: "rep-601",
+                patientId: "patient-6",
+                doctorId: "doc-2",
+                doctorName: "Dr. Sara Al-Mansoor (Cardiology)",
+                date: "September 20, 2026",
+                title: "Post-PCI Stent Surveillance & Dual Antiplatelet Therapy",
+                content: "LAD drug-eluting stent in place. Patient is compliant with Ticagrelor and Aspirin without bleeding episodes. Advised gradual increase in walking.",
+                tags: ["Post-PCI", "Dual Antiplatelet", "Cardiac Rehab"]
+            }
+        ]
 
 document.addEventListener("DOMContentLoaded", async () => {
-            await loadEncryptedDatabase();
-            switchPortal("patient");
+    await loadEncryptedDatabase();
+    switchPortal("patient");
 });
 
 let DIRECT_CHAT_THREADS = {
-            "patient-1_doc-1": [
+    "patient-1_doc-1": [
 
-                { id: "m1", senderId: "doc-1", senderName: "Dr. Fahad Al-Khamis", role: "doctor", time: "09:00 AM", text: "Hello Lance, our consultation is confirmed. How are you feeling on the current Prednisolone dose?" },
-                { id: "m2", senderId: "patient-1", senderName: "Lance Savino", role: "patient", time: "09:04 AM", text: "I feel dizzy after taking the morning prednisolone tablet." }
-            ],
-            "patient-2_doc-3": [
-                { id: "m3", senderId: "doc-3", senderName: "Dr. Youssef Al-Qasim", role: "doctor", time: "10:10 AM", text: "Hello Tariq, your session is confirmed. Please share your fasting blood sugar reading today." },
-                { id: "m4", senderId: "patient-2", senderName: "Tariq Al-Ghamdi", role: "patient", time: "10:15 AM", text: "Fasting blood sugar was 168 mg/dL today. Should I take the second metformin dose?" }
-            ],
-            "patient-3_doc-4": [
-                { id: "m5", senderId: "doc-4", senderName: "Dr. Reem Al-Khatib", role: "doctor", time: "11:00 AM", text: "Hello Fatima, your session is confirmed. How has your wrist stiffness been this morning?" },
-                { id: "m6", senderId: "patient-3", senderName: "Fatima Al-Zahrani", role: "patient", time: "11:05 AM", text: "Wrist stiffness lasted 45 minutes this morning. Is that an improvement?" }
-            ]
+        { id: "m1", senderId: "doc-1", senderName: "Dr. Fahad Al-Khamis", role: "doctor", time: "09:00 AM", text: "Hello Lance, our consultation is confirmed. How are you feeling on the current Prednisolone dose?" },
+        { id: "m2", senderId: "patient-1", senderName: "Lance Savino", role: "patient", time: "09:04 AM", text: "I feel dizzy after taking the morning prednisolone tablet." }
+    ],
+    "patient-2_doc-3": [
+        { id: "m3", senderId: "doc-3", senderName: "Dr. Youssef Al-Qasim", role: "doctor", time: "10:10 AM", text: "Hello Tariq, your session is confirmed. Please share your fasting blood sugar reading today." },
+        { id: "m4", senderId: "patient-2", senderName: "Tariq Al-Ghamdi", role: "patient", time: "10:15 AM", text: "Fasting blood sugar was 168 mg/dL today. Should I take the second metformin dose?" }
+    ],
+    "patient-3_doc-4": [
+        { id: "m5", senderId: "doc-4", senderName: "Dr. Reem Al-Khatib", role: "doctor", time: "11:00 AM", text: "Hello Fatima, your session is confirmed. How has your wrist stiffness been this morning?" },
+        { id: "m6", senderId: "patient-3", senderName: "Fatima Al-Zahrani", role: "patient", time: "11:05 AM", text: "Wrist stiffness lasted 45 minutes this morning. Is that an improvement?" }
+    ]
 };
 
-//  WEBDOC security (WEB CRYPTO API)
+//  WEBDOC security (WEB CRYPTO API) 
 const webdoc_hashes = "WebDoc-KSA-NDMO-2026-SecretKeyMaterial";
 
 function sanitizeHTML(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }
 
 async function sha256Hash(plainText) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(plainText);
-            const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-            return Array.from(new Uint8Array(hashBuffer))
-                .map(b => b.toString(16).padStart(2, "0"))
-                .join("");
+    const encoder = new TextEncoder();
+    const data = encoder.encode(plainText);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
 }
 
 async function getAesGcmKey() {
-            const encoder = new TextEncoder();
-            const keyMaterial = await crypto.subtle.importKey(
-                "raw",
-                encoder.encode(webdoc_hashes),
-                { name: "PBKDF2" },
-                false,
-                ["deriveKey"]
-            );
-            return crypto.subtle.deriveKey(
-                {
-                    name: "PBKDF2",
-                    salt: encoder.encode("WebDoc_Clinical_Salt_v3"),
-                    iterations: 100000,
-                    hash: "SHA-256"
-                },
-                keyMaterial,
-                { name: "AES-GCM", length: 256 },
-                false,
-                ["encrypt", "decrypt"]
-            );
+    const encoder = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(webdoc_hashes),
+        { name: "PBKDF2" },
+        false,
+        ["deriveKey"]
+    );
+    return crypto.subtle.deriveKey(
+        {
+            name: "PBKDF2",
+            salt: encoder.encode("WebDoc_Clinical_Salt_v3"),
+            iterations: 100000,
+            hash: "SHA-256"
+        },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+    );
 }
 
 async function encryptPayloadAES256(dataObj) {
-            const key = await getAesGcmKey();
-            const iv = crypto.getRandomValues(new Uint8Array(12));
-            const encoded = new TextEncoder().encode(JSON.stringify(dataObj));
-            const cipherBuffer = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
+    const key = await getAesGcmKey();
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encoded = new TextEncoder().encode(JSON.stringify(dataObj));
+    const cipherBuffer = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
 
-            return JSON.stringify({
-                iv: btoa(String.fromCharCode(...iv)),
-                ciphertext: btoa(String.fromCharCode(...new Uint8Array(cipherBuffer)))
-            });
+    return JSON.stringify({
+        iv: btoa(String.fromCharCode(...iv)),
+        ciphertext: btoa(String.fromCharCode(...new Uint8Array(cipherBuffer)))
+    });
 }
 
 async function decryptPayloadAES256(storedJsonString) {
-            const parsed = JSON.parse(storedJsonString);
-            const key = await getAesGcmKey();
-            const iv = Uint8Array.from(atob(parsed.iv), c => c.charCodeAt(0));
-            const ciphertext = Uint8Array.from(atob(parsed.ciphertext), c => c.charCodeAt(0));
+    const parsed = JSON.parse(storedJsonString);
+    const key = await getAesGcmKey();
+    const iv = Uint8Array.from(atob(parsed.iv), c => c.charCodeAt(0));
+    const ciphertext = Uint8Array.from(atob(parsed.ciphertext), c => c.charCodeAt(0));
 
-            const decryptedBuffer = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext);
-            return JSON.parse(new TextDecoder().decode(decryptedBuffer));
+    const decryptedBuffer = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext);
+    return JSON.parse(new TextDecoder().decode(decryptedBuffer));
 }
 
 async function saveDatabase() {
-            const encryptedSessions = await encryptPayloadAES256(SESSIONS);
-            const encryptedChats = await encryptPayloadAES256(DIRECT_CHAT_THREADS);
-            localStorage.setItem("webdoc_sessions_enc", encryptedSessions);
-            localStorage.setItem("webdoc_chats_enc", encryptedChats);
+    const encryptedSessions = await encryptPayloadAES256(SESSIONS);
+    const encryptedChats = await encryptPayloadAES256(DIRECT_CHAT_THREADS);
+    localStorage.setItem("webdoc_sessions_enc", encryptedSessions);
+    localStorage.setItem("webdoc_chats_enc", encryptedChats);
 }
 
 async function loadEncryptedDatabase() {
-            try {
-                const encSessions = localStorage.getItem("webdoc_sessions_enc");
-                const encChats = localStorage.getItem("webdoc_chats_enc");
-                if (encSessions) SESSIONS = await decryptPayloadAES256(encSessions);
-                if (encChats) DIRECT_CHAT_THREADS = await decryptPayloadAES256(encChats);
-            } catch (e) {
-                console.warn("Integrity check failed or fresh storage initialized.");
-            }
+    try {
+        const encSessions = localStorage.getItem("webdoc_sessions_enc");
+        const encChats = localStorage.getItem("webdoc_chats_enc");
+        if (encSessions) SESSIONS = await decryptPayloadAES256(encSessions);
+        if (encChats) DIRECT_CHAT_THREADS = await decryptPayloadAES256(encChats);
+    } catch (e) {
+        console.warn("Integrity check failed or fresh storage initialized.");
+    }
 }
 
 
+       
+
+        let currentPortal = "patient"; 
+        let currentAuthUser = null;    
+        let currentActiveTab = "dashboard";
+        let activeChatPeerId = null;  // this checks which portal is opened 
 
 
-                let currentPortal = "patient";
-                let currentAuthUser = null;
-                let currentActiveTab = "dashboard";
-                let activeChatPeerId = null;  // this checks which portal is opened
+       
+        
 
 
+        function switchPortal(portalType) {
+            currentPortal = portalType;
+            currentAuthUser = null; 
+            currentActiveTab = "dashboard";
+            activeChatPeerId = null;
 
+            const pBtn = document.getElementById("switchPortalPatientBtn");
+            const dBtn = document.getElementById("switchPortalDoctorBtn");
+            const headerTitle = document.getElementById("appPortalHeaderTitle");
+            const headerSub = document.getElementById("appPortalHeaderSub");
 
+            if (currentPortal === "patient") {
+                pBtn.classList.add("active");
 
+                dBtn.classList.remove("active");
 
-                function switchPortal(portalType) {
-                    currentPortal = portalType;
-                    currentAuthUser = null;
-                    currentActiveTab = "dashboard";
-                    activeChatPeerId = null;
+                headerTitle.textContent ="WebDoc Patient Portal";
+                headerSub.textContent ="Patient Medical Dashboard & Multi-Doctor";
+                document.getElementById("loginPortalTitle").textContent = "Patient Telehealth Sign In";
+                document.getElementById("loginPortalSub").textContent = "Access your personal medical file, session requests & AI summaries.";
+                document.getElementById("dashActionBtn").textContent = "Request Consultation Session";
+                document.getElementById("navAppointmentsLabel").textContent = "Sessions & Requests";
+                document.getElementById("navDirectoryLabel").textContent = "Physician Directory";
+            } else {
+                dBtn.classList.add("active");
+                pBtn.classList.remove("active");
+                headerTitle.textContent ="WebDoc Doctor Portal";
+                headerSub.textContent = "Doctor Clinical Workstation & Assigned Patient";
+                document.getElementById("loginPortalTitle").textContent = "Doctor Telehealth Sign In";
 
-                    const pBtn = document.getElementById("switchPortalPatientBtn");
-                    const dBtn = document.getElementById("switchPortalDoctorBtn");
-                    const headerTitle = document.getElementById("appPortalHeaderTitle");
-                    const headerSub = document.getElementById("appPortalHeaderSub");
+                document.getElementById("loginPortalSub").textContent = "Access assigned patient files, request sessions & analyze clinical notes.";
+                document.getElementById("dashActionBtn").textContent = "Send Session Request to Patient";
+                document.getElementById("navAppointmentsLabel").textContent = "Patient Session Requests";
+                document.getElementById("navDirectoryLabel").textContent = "Assigned Patient/s";
+            }
 
-                    if (currentPortal === "patient") {
-                        pBtn.classList.add("active");
-
-                        dBtn.classList.remove("active");
-
-                        headerTitle.textContent ="WebDoc Patient Portal";
-                        headerSub.textContent ="Patient Medical Dashboard & Multi-Doctor";
-                        document.getElementById("loginPortalTitle").textContent = "Patient Telehealth Sign In";
-                        document.getElementById("loginPortalSub").textContent = "Access your personal medical file, session requests & AI summaries.";
-                        document.getElementById("dashActionBtn").textContent = "Request Consultation Session";
-                        document.getElementById("navAppointmentsLabel").textContent = "Sessions & Requests";
-                        document.getElementById("navDirectoryLabel").textContent = "Physician Directory";
-                    } else {
-                        dBtn.classList.add("active");
-                        pBtn.classList.remove("active");
-                        headerTitle.textContent ="WebDoc Doctor Portal";
-                        headerSub.textContent = "Doctor Clinical Workstation & Assigned Patient";
-                        document.getElementById("loginPortalTitle").textContent = "Doctor Telehealth Sign In";
-
-                        document.getElementById("loginPortalSub").textContent = "Access assigned patient files, request sessions & analyze clinical notes.";
-                        document.getElementById("dashActionBtn").textContent = "Send Session Request to Patient";
-                        document.getElementById("navAppointmentsLabel").textContent = "Patient Session Requests";
-                        document.getElementById("navDirectoryLabel").textContent = "Assigned Patient/s";
-                    }
-
-                    renderAuthHeader();
-                    renderQuickDemoLogins();
-                    showLoginView();
-                }
+            renderAuthHeader();
+            renderQuickDemoLogins();
+            showLoginView();
+        }
 
 function showLoginView() {
-    document.getElementById("appSidebar").style.display = "none";
-    document.getElementById("sidebarToggleBtn").style.display = "none";
-    document.getElementById("loginView").classList.remove("hidden");
-    document.getElementById("authenticatedAppViews").classList.add("hidden");
-    document.getElementById("sidebarProfileCard").innerHTML = `
-        <div class="text-xs text-slate-500 italic p-1">Please sign in to access portal.</div>
-    `;
-    document.getElementById("sessionBadgeCount").textContent = "0";
-}
+
+    document.getElementById("appSidebar").classList.add("sidebar-closed");
+            document.getElementById("loginView").classList.remove("hidden");
+            document.getElementById("authenticatedAppViews").classList.add("hidden");
+            document.getElementById("sidebarProfileCard").innerHTML = `
+                <div class="text-xs text-slate-500 italic p-1">Please sign in to access portal.</div>
+            `;
+
+    document.getElementById("sidebarToggleBtn").classList.add("hidden");
+
+            document.getElementById("sessionBadgeCount").textContent = "0";
+        }
 
 
 
-                function renderAuthHeader() {
-                    const container = document.getElementById("headerAuthStatus");
-                    if (currentAuthUser) {
-                        container.innerHTML = `
-                            <div class="text-right text-xs">
-                                <span class="block font-bold text-slate-900">${currentAuthUser.name}</span>
-                                <span class="text-slate-500">${currentPortal === 'patient' ? currentAuthUser.diagnosisShort : currentAuthUser.specialty}</span>
-                            </div>
+        function renderAuthHeader() {
+            const container = document.getElementById("headerAuthStatus");
+            if (currentAuthUser) {
+                container.innerHTML = `
+                    <div class="text-right text-xs">
+                        <span class="block font-bold text-slate-900">${currentAuthUser.name}</span>
+                        <span class="text-slate-500">${currentPortal === 'patient' ? currentAuthUser.diagnosisShort : currentAuthUser.specialty}</span>
+                    </div>
 
-                            <button class="btn btn-sm btn-outline text-xs text-red-600 border-red-200 hover:bg-red-50" onclick="logout()">Sign Out</button>
-                        `;
+                    <button class="btn btn-sm btn-outline text-xs text-red-600 border-red-200 hover:bg-red-50" onclick="logout()">Sign Out</button>
+                `;
 
-                    } else {
-                        container.innerHTML = `
+            } else {
+                container.innerHTML = `
 
-                            <span class="text-xs text-slate-500 font-semibold">Status: Not Signed In</span>
-                        `;
-                    }
-                }
+                    <span class="text-xs text-slate-500 font-semibold">Status: Not Signed In</span>
+                `;
+            }
+        }
 
 function renderQuickDemoLogins() {
 
-                    const container = document.getElementById("quickDemoLoginsContainer");
-                    container.innerHTML = "";
+            const container = document.getElementById("quickDemoLoginsContainer");
+            container.innerHTML = "";
 
-                    if (currentPortal === "patient") {
-                        PATIENTS.forEach(p => {
-                            const btn = document.createElement("button");
-                            btn.type = "button";
-                            btn.className = "text-left text-xs p-2 bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 rounded-lg transition-colors";
-                            btn.innerHTML = `
-                                <span class="block font-bold text-slate-900">${p.name}</span>
-                                <span class="text-[10px] text-teal-700 block">${p.email}</span>
-                            `;
-                            btn.onclick = () => loginWithCredentials(p.email, p.password);
-                            container.appendChild(btn);
-                        });
-                    } else {
-                        DOCTORS.forEach(d => {
-                            const btn = document.createElement("button");
-                            btn.type = "button";
+            if (currentPortal === "patient") {
+                PATIENTS.forEach(p => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "text-left text-xs p-2 bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 rounded-lg transition-colors";
+                    btn.innerHTML = `
+                        <span class="block font-bold text-slate-900">${p.name}</span>
+                        <span class="text-[10px] text-teal-700 block">${p.email}</span>
+                    `;
+                    btn.onclick = () => loginWithCredentials(p.email, p.password);
+                    container.appendChild(btn);
+                });
+            } else {
+                DOCTORS.forEach(d => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
 
-                            btn.className = "text-left text-xs p-2 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-lg transition-colors";
-                            btn.innerHTML = `
+                    btn.className = "text-left text-xs p-2 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-lg transition-colors";
+                    btn.innerHTML = `
 
-                                <span class="block font-bold text-slate-900">${d.name}</span>
-                                <span class="text-[10px] text-blue-700 block">${d.email}</span>
-                            `;
-                            btn.onclick = () => loginWithCredentials(d.email, d.password);
-                            container.appendChild(btn);
-                        });
-                    }
-                }
-
-
+                        <span class="block font-bold text-slate-900">${d.name}</span>
+                        <span class="text-[10px] text-blue-700 block">${d.email}</span>
+                    `;
+                    btn.onclick = () => loginWithCredentials(d.email, d.password);
+                    container.appendChild(btn);
+                });
+            }
+        }
 
 
-                function handleLoginSubmit(e) {
-                    e.preventDefault();
-                    const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
-                    const pass = document.getElementById("loginPasswordInput").value.trim();
-                    loginWithCredentials(email, pass);
-                }
+      
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
+            const pass = document.getElementById("loginPasswordInput").value.trim();
+            loginWithCredentials(email, pass);
+        }
 
 function loginWithCredentials(email, password) {
 
-                    const errEl = document.getElementById("loginErrorMsg");
-                    errEl.classList.add("hidden");
+            const errEl = document.getElementById("loginErrorMsg");
+            errEl.classList.add("hidden");
 
-            if (currentPortal === "patient") {
+    if (currentPortal === "patient") {
 
-                        const pat = PATIENTS.find(p => p.email.toLowerCase() === email && p.password === password);
-                if (pat) {
+                const pat = PATIENTS.find(p => p.email.toLowerCase() === email && p.password === password);
+        if (pat) {
 
-                            currentAuthUser = pat;
-                            activeChatPeerId = pat.assignedDoctorId;
-                            onLoginSuccess();
-                } else {
+                    currentAuthUser = pat;
+                    activeChatPeerId = pat.assignedDoctorId;
+                    onLoginSuccess();
+        } else {
 
-                            errEl.textContent ="Invalid Patient Email or Password. Please enter valid credentials.";
-                            errEl.classList.remove("hidden");
-                        }
-            } else {
-
-                        const doc = DOCTORS.find(d => d.email.toLowerCase() === email && d.password === password);
-                        if (doc) {
-                            currentAuthUser = doc;
-                            activeChatPeerId = doc.assignedPatientIds && doc.assignedPatientIds.length > 0 ? doc.assignedPatientIds[0] : "patient-1";
-                            onLoginSuccess();
-                        } else {
-                            errEl.textContent = "Invalid Doctor Email or Password. (Format: doctorname@webdoc.com / doctorname@8181) ";
-                            errEl.classList.remove("hidden");
-                        }
-                    }
+                    errEl.textContent ="Invalid Patient Email or Password. Please enter valid credentials.";
+                    errEl.classList.remove("hidden");
                 }
+    } else {
+
+                const doc = DOCTORS.find(d => d.email.toLowerCase() === email && d.password === password);
+                if (doc) {
+                    currentAuthUser = doc;
+                    activeChatPeerId = doc.assignedPatientIds && doc.assignedPatientIds.length > 0 ? doc.assignedPatientIds[0] : "patient-1";
+                    onLoginSuccess();
+                } else {
+                    errEl.textContent = "Invalid Doctor Email or Password. (Format: doctorname@webdoc.com / doctorname@8181) ";
+                    errEl.classList.remove("hidden");
+                }
+            }
+        }
 
 function onLoginSuccess() {
 
-                    document.getElementById("loginView").classList.add("hidden");
-            document.getElementById("authenticatedAppViews").classList.remove("hidden");
-            document.getElementById("sidebarToggleBtn").style.display = "inline-flex";
-            document.getElementById("appSidebar").style.display = window.innerWidth > 768 ? "flex" : "none";
-            }
-                    renderAuthHeader();
-                    renderSidebarProfile();
-                    switchTab("dashboard");
-                    renderDashboard();
-                    renderSessionsList();
-                    renderReportsList();
-                    renderDirectoryView();
-                    renderChatWorkspace();
-
-function toggleSidebar() {
-            const sb = document.getElementById("appSidebar");
-            if (!sb) return;
-            const isHidden = window.getComputedStyle(sb).display === "none";
-            sb.style.display = isHidden ? "flex" : "none";
+            document.getElementById("loginView").classList.add("hidden");
+    document.getElementById("authenticatedAppViews").classList.remove("hidden");
+    document.getElementById("sidebarToggleBtn").classList.remove("hidden");
+    if (window.innerWidth > 768) {
+        document.getElementById("appSidebar").classList.remove("sidebar-closed");
+    } else {
+        document.getElementById("appSidebar").classList.add("sidebar-closed");
+    }
+            renderAuthHeader();
+            renderSidebarProfile();
+            switchTab("dashboard");
+            renderDashboard();
+            renderSessionsList();
+            renderReportsList();
+            renderDirectoryView();
+            renderChatWorkspace();
 }
-
+function toggleSidebar() {
+    document.getElementById("appSidebar").classList.toggle("sidebar-closed");
+}
 
 function logout() {
 
-                    currentAuthUser = null;
-                    activeChatPeerId = null;
-                    renderAuthHeader();
-                    showLoginView();
-                }
+            currentAuthUser = null;
+            activeChatPeerId = null;
+            renderAuthHeader();
+            showLoginView();
+        }
 
 
 
 function renderSidebarProfile() {
 
-                    const card = document.getElementById("sidebarProfileCard");
-            if (currentPortal === "patient") {
+            const card = document.getElementById("sidebarProfileCard");
+    if (currentPortal === "patient") {
 
-                        const initials = currentAuthUser.name.split(" ").map(n => n[0]).join("");
+                const initials = currentAuthUser.name.split(" ").map(n => n[0]).join("");
+        card.innerHTML = `
+
+                    <div class="w-10 h-10 bg-teal-600 text-white rounded-full font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                        ${initials}
+                    </div>
+
+                    <div class="overflow-hidden">
+                        <h3 class="font-bold text-slate-900 text-xs truncate">${currentAuthUser.name}</h3>
+                        <p class="text-[11px] text-slate-500 truncate">${currentAuthUser.diagnosisShort}</p>
+                        <span class="text-[10px] bg-teal-100 text-teal-800 font-bold px-1.5 py-0.5 rounded mt-0.5 inline-block">File: ${currentAuthUser.fileNo}</span>
+                    </div>
+                `;
+    } else {
+
                 card.innerHTML = `
+                    <div class="w-10 h-10 bg-blue-600 text-white rounded-full font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                        ${currentAuthUser.avatarInitials}
+                    </div>
 
-                            <div class="w-10 h-10 bg-teal-600 text-white rounded-full font-bold flex items-center justify-center shrink-0 text-sm shadow">
-                                ${initials}
-                            </div>
+                    <div class="overflow-hidden">
 
-                            <div class="overflow-hidden">
-                                <h3 class="font-bold text-slate-900 text-xs truncate">${currentAuthUser.name}</h3>
-                                <p class="text-[11px] text-slate-500 truncate">${currentAuthUser.diagnosisShort}</p>
-                                <span class="text-[10px] bg-teal-100 text-teal-800 font-bold px-1.5 py-0.5 rounded mt-0.5 inline-block">File: ${currentAuthUser.fileNo}</span>
-                            </div>
-                        `;
-            } else {
-
-                        card.innerHTML = `
-                            <div class="w-10 h-10 bg-blue-600 text-white rounded-full font-bold flex items-center justify-center shrink-0 text-sm shadow">
-                                ${currentAuthUser.avatarInitials}
-                            </div>
-
-                            <div class="overflow-hidden">
-
-                                <h3 class="font-bold text-slate-900 text-xs truncate">${currentAuthUser.name}</h3>
-                                <p class="text-[11px] text-slate-500 truncate">${currentAuthUser.specialty}</p>
-                                <span class="text-[10px] bg-blue-100 text-blue-800 font-bold px-1.5 py-0.5 rounded mt-0.5 inline-block">${currentAuthUser.hospital}</span>
-                            </div>
-                        `;
-                    }
-                }
-
-
-
-
-                function switchTab(tabId) { /* switching between buttons mechinism */
-               
-    currentActiveTab = tabId;
-    document.querySelectorAll(".nav-item").forEach(item => {
-        if (item.getAttribute("data-tab") === tabId) {
-            item.classList.add("active");
-        } 
-        
-        else {
-            item.classList.remove("active");
+                        <h3 class="font-bold text-slate-900 text-xs truncate">${currentAuthUser.name}</h3>
+                        <p class="text-[11px] text-slate-500 truncate">${currentAuthUser.specialty}</p>
+                        <span class="text-[10px] bg-blue-100 text-blue-800 font-bold px-1.5 py-0.5 rounded mt-0.5 inline-block">${currentAuthUser.hospital}</span>
+                    </div>
+                `;
+            }
         }
-    });
 
-    if (window.innerWidth <= 768) {
-        document.getElementById("appSidebar").style.display = "none";
-    }
-                    });
 
-                    document.querySelectorAll(".content-tab").forEach(sec => sec.classList.remove("active"));
-                    const target = document.getElementById(`tab-${tabId}`);
-                    if (target) target.classList.add("active");
+      
 
-                    if (tabId === "chat") {
-                        renderChatWorkspace();
-                    }
+        function switchTab(tabId) { /* switching between buttons mechinism */
+            currentActiveTab = tabId;
+            document.querySelectorAll(".nav-item").forEach(item => {
+                if (item.getAttribute("data-tab") === tabId) {
+                    item.classList.add("active");
+                } else {
+                    item.classList.remove("active");
                 }
+                if (window.innerWidth <= 768) {
+                    document.getElementById("appSidebar").classList.add("sidebar-closed");
+                }
+            });
+
+            document.querySelectorAll(".content-tab").forEach(sec => sec.classList.remove("active"));
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.add("active");
+
+            if (tabId === "chat") {
+                renderChatWorkspace();
+            }
+        }
 
 function resetToCurrentPortalDash() {
 
-                    switchTab("dashboard");
-                }
+            switchTab("dashboard");
+        }
 
 
-
+       
 function renderDashboard() {
 
-                    if (!currentAuthUser) return;
+            if (!currentAuthUser) return;
 
-                    const welcomeHeading = document.getElementById("dashWelcomeHeading");
-                    const subHeading = document.getElementById("dashSubHeading");
+            const welcomeHeading = document.getElementById("dashWelcomeHeading");
+            const subHeading = document.getElementById("dashSubHeading");
 
+    if (currentPortal === "patient") {
+
+                welcomeHeading.textContent = `Welcome, ${currentAuthUser.name}`;
+                subHeading.textContent = `Managing your chronic health files for ${currentAuthUser.diagnosis} with multi-doctor access.`;
+
+                const mySessions = SESSIONS.filter(s => s.patientId === currentAuthUser.id && s.status === "Confirmed");
+                if (mySessions.length > 0) {
+                    const doc = DOCTORS.find(d => d.id === mySessions[0].doctorId);
+                    document.getElementById("statNextSession").textContent = `${mySessions[0].date} @ ${mySessions[0].time}`;
+                    document.getElementById("statNextSessionSub").textContent = `With ${doc ? doc.name : 'Specialist'}`;
+                } else {
+                    document.getElementById("statNextSession").textContent = "No Confirmed Sessions";
+                    document.getElementById("statNextSessionSub").textContent = "Request a session below";
+                }
+
+                const myReports = CLINICAL_REPORTS.filter(r => r.patientId === currentAuthUser.id);
+                document.getElementById("statReportCount").textContent = `${myReports.length} Patient Reports`;
+                document.getElementById("statReportCountSub").textContent = "From all attending doctors";
+
+                const pendingForMe = SESSIONS.filter(s => s.patientId === currentAuthUser.id && s.status === "Pending Patient Acceptance");
+                document.getElementById("statPendingRequests").textContent = `${pendingForMe.length} Pending Acceptance`;
+                document.getElementById("sessionBadgeCount").textContent = pendingForMe.length;
+
+                const docAssigned = DOCTORS.find(d => d.id === currentAuthUser.assignedDoctorId);
+                document.getElementById("dashSnapshotTitle").textContent = "Patient Health Profile";
+                document.getElementById("dashClinicalProfileSnapshot").innerHTML = `
+                    <p><strong>Diagnosis:</strong> ${currentAuthUser.diagnosis}</p>
+                    <p><strong>Vitals:</strong> ${currentAuthUser.vitals}</p>
+                    <p><strong>Active Meds:</strong> ${currentAuthUser.activeMeds}</p>
+                    <p><strong>Allergies:</strong> ${currentAuthUser.allergies}</p>
+                    <p><strong>Assigned Doctor:</strong> ${docAssigned ? docAssigned.name : 'Unassigned'}</p>
+                `;
+
+            } else {
+                welcomeHeading.textContent =`Welcome, ${currentAuthUser.name}`;
+                subHeading.textContent =`Attending Physician Workstation. Viewing assigned patients & clinical logs.`;
+
+                const doctorSessions = SESSIONS.filter(s => s.doctorId === currentAuthUser.id && s.status === "Confirmed");
+                if (doctorSessions.length > 0) {
+                    const pat = PATIENTS.find(p => p.id === doctorSessions[0].patientId);
+                    document.getElementById("statNextSession").textContent = `${doctorSessions[0].date} @ ${doctorSessions[0].time}`;
+                    document.getElementById("statNextSessionSub").textContent = `Patient: ${pat ? pat.name : 'Unknown'}`;
+                } else {
+                    document.getElementById("statNextSession").textContent = "No Confirmed Sessions";
+                    document.getElementById("statNextSessionSub").textContent = "Send request to patient";
+                }
+
+        const doctorAssignedPatientIds = currentAuthUser.assignedPatientIds || [];
+
+                const doctorAccessibleReports =CLINICAL_REPORTS.filter(r => doctorAssignedPatientIds.includes(r.patientId));
+                document.getElementById("statReportCount").textContent = `${doctorAccessibleReports.length} Assigned Reports`;
+                document.getElementById("statReportCountSub").textContent = `Across ${doctorAssignedPatientIds.length} assigned patient(s)`;
+
+                const pendingDoctorRequests = SESSIONS.filter(s => s.doctorId === currentAuthUser.id && s.status === "Pending Patient Acceptance");
+                document.getElementById("statPendingRequests").textContent = `${pendingDoctorRequests.length} Awaiting Patient`;
+                document.getElementById("sessionBadgeCount").textContent = pendingDoctorRequests.length;
+
+                document.getElementById("dashSnapshotTitle").textContent = "Doctor Clinical Status";
+                document.getElementById("dashClinicalProfileSnapshot").innerHTML = `
+                    <p><strong>Specialty:</strong> ${currentAuthUser.specialty}</p>
+                    <p><strong>Hospital Base:</strong> ${currentAuthUser.hospital}</p>
+                    <p><strong>Assigned Patients:</strong> ${doctorAssignedPatientIds.length} Registered</p>
+                    <p><strong>Status:</strong> Available for Consultation</p>
+                `;
+            }
+
+            renderDashboardSessionsPreview();
+        }
+
+        function renderDashboardSessionsPreview() {
+            const container =  document.getElementById("dashSessionsPreview");
+            container.innerHTML = "";
+
+            let relevantSessions = [];
             if (currentPortal === "patient") {
+                relevantSessions = SESSIONS.filter(s=> s.patientId === currentAuthUser.id);
+            } else {
+                relevantSessions = SESSIONS.filter(s => s.doctorId=== currentAuthUser.id);
+            }
 
-                        welcomeHeading.textContent = `Welcome, ${currentAuthUser.name}`;
-                        subHeading.textContent = `Managing your chronic health files for ${currentAuthUser.diagnosis} with multi-doctor access.`;
+            if (relevantSessions.length=== 0) {
+                container.innerHTML =`<p class="text-xs text-slate-500 py-4 text-center">No active session requests or appointments found.</p>`;
+                return;
+            }
 
-                        const mySessions = SESSIONS.filter(s => s.patientId === currentAuthUser.id && s.status === "Confirmed");
-                        if (mySessions.length > 0) {
-                            const doc = DOCTORS.find(d => d.id === mySessions[0].doctorId);
-                            document.getElementById("statNextSession").textContent = `${mySessions[0].date} @ ${mySessions[0].time}`;
-                            document.getElementById("statNextSessionSub").textContent = `With ${doc ? doc.name : 'Specialist'}`;
-                        } else {
-                            document.getElementById("statNextSession").textContent = "No Confirmed Sessions";
-                            document.getElementById("statNextSessionSub").textContent = "Request a session below";
-                        }
+            relevantSessions.forEach(s => {
 
-                        const myReports = CLINICAL_REPORTS.filter(r => r.patientId === currentAuthUser.id);
-                        document.getElementById("statReportCount").textContent = `${myReports.length} Patient Reports`;
-                        document.getElementById("statReportCountSub").textContent = "From all attending doctors";
+                const pat = PATIENTS.find(p=> p.id === s.patientId);
+                const doc = DOCTORS.find(d => d.id  === s.doctorId);
 
-                        const pendingForMe = SESSIONS.filter(s => s.patientId === currentAuthUser.id && s.status === "Pending Patient Acceptance");
-                        document.getElementById("statPendingRequests").textContent = `${pendingForMe.length} Pending Acceptance`;
-                        document.getElementById("sessionBadgeCount").textContent = pendingForMe.length;
+                let statusBadgeClass ="status-pending";
+                if (s.status === "Confirmed") statusBadgeClass = "status-confirmed";
+                if (s.status === "Rejected") statusBadgeClass = "status-rejected";
 
-                        const docAssigned = DOCTORS.find(d => d.id === currentAuthUser.assignedDoctorId);
-                        document.getElementById("dashSnapshotTitle").textContent = "Patient Health Profile";
-                        document.getElementById("dashClinicalProfileSnapshot").innerHTML = `
-                            <p><strong>Diagnosis:</strong> ${currentAuthUser.diagnosis}</p>
-                            <p><strong>Vitals:</strong> ${currentAuthUser.vitals}</p>
-                            <p><strong>Active Meds:</strong> ${currentAuthUser.activeMeds}</p>
-                            <p><strong>Allergies:</strong> ${currentAuthUser.allergies}</p>
-                            <p><strong>Assigned Doctor:</strong> ${docAssigned ? docAssigned.name : 'Unassigned'}</p>
-                        `;
-
-                    } else {
-                        welcomeHeading.textContent =`Welcome, ${currentAuthUser.name}`;
-                        subHeading.textContent =`Attending Physician Workstation. Viewing assigned patients & clinical logs.`;
-
-                        const doctorSessions = SESSIONS.filter(s => s.doctorId === currentAuthUser.id && s.status === "Confirmed");
-                        if (doctorSessions.length > 0) {
-                            const pat = PATIENTS.find(p => p.id === doctorSessions[0].patientId);
-                            document.getElementById("statNextSession").textContent = `${doctorSessions[0].date} @ ${doctorSessions[0].time}`;
-                            document.getElementById("statNextSessionSub").textContent = `Patient: ${pat ? pat.name : 'Unknown'}`;
-                        } else {
-                            document.getElementById("statNextSession").textContent = "No Confirmed Sessions";
-                            document.getElementById("statNextSessionSub").textContent = "Send request to patient";
-                        }
-
-                const doctorAssignedPatientIds = currentAuthUser.assignedPatientIds || [];
-
-                        const doctorAccessibleReports =CLINICAL_REPORTS.filter(r => doctorAssignedPatientIds.includes(r.patientId));
-                        document.getElementById("statReportCount").textContent = `${doctorAccessibleReports.length} Assigned Reports`;
-                        document.getElementById("statReportCountSub").textContent = `Across ${doctorAssignedPatientIds.length} assigned patient(s)`;
-
-                        const pendingDoctorRequests = SESSIONS.filter(s => s.doctorId === currentAuthUser.id && s.status === "Pending Patient Acceptance");
-                        document.getElementById("statPendingRequests").textContent = `${pendingDoctorRequests.length} Awaiting Patient`;
-                        document.getElementById("sessionBadgeCount").textContent = pendingDoctorRequests.length;
-
-                        document.getElementById("dashSnapshotTitle").textContent = "Doctor Clinical Status";
-                        document.getElementById("dashClinicalProfileSnapshot").innerHTML = `
-                            <p><strong>Specialty:</strong> ${currentAuthUser.specialty}</p>
-                            <p><strong>Hospital Base:</strong> ${currentAuthUser.hospital}</p>
-                            <p><strong>Assigned Patients:</strong> ${doctorAssignedPatientIds.length} Registered</p>
-                            <p><strong>Status:</strong> Available for Consultation</p>
-                        `;
-                    }
-
-                    renderDashboardSessionsPreview();
-                }
-
-                function renderDashboardSessionsPreview() {
-                    const container =  document.getElementById("dashSessionsPreview");
-                    container.innerHTML = "";
-
-                    let relevantSessions = [];
-                    if (currentPortal === "patient") {
-                        relevantSessions = SESSIONS.filter(s=> s.patientId === currentAuthUser.id);
-                    } else {
-                        relevantSessions = SESSIONS.filter(s => s.doctorId=== currentAuthUser.id);
-                    }
-
-                    if (relevantSessions.length=== 0) {
-                        container.innerHTML =`<p class="text-xs text-slate-500 py-4 text-center">No active session requests or appointments found.</p>`;
-                        return;
-                    }
-
-                    relevantSessions.forEach(s => {
-
-                        const pat = PATIENTS.find(p=> p.id === s.patientId);
-                        const doc = DOCTORS.find(d => d.id  === s.doctorId);
-
-                        let statusBadgeClass ="status-pending";
-                        if (s.status === "Confirmed") statusBadgeClass = "status-confirmed";
-                        if (s.status === "Rejected") statusBadgeClass = "status-rejected";
-
-                        const div = document.createElement("div");
-                        div.className = "p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-xs";
-                        div.innerHTML = `
-                            <div>
-                                <div class="font-bold text-slate-900">${currentPortal === 'patient' ? doc.name : pat.name}</div>
-                                <div class="text-slate-500">${s.date} at ${s.time} &bull; ${s.mode}</div>
-                                <div class="text-slate-600 mt-1 italic">"${s.reason}"</div>
-                            </div>
-                            <div class="text-right">
-                                <span class="status-pill ${statusBadgeClass} mb-1">${s.status}</span>
-                                ${(currentPortal === 'patient' && s.status === 'Pending Patient Acceptance') ? `
-                                    <button class="block btn btn-sm btn-teal mt-1 text-[11px]" onclick="acceptSessionRequest('${s.id}')">Accept Request</button>
-                                ` : ''}
-                            </div>
-                        `;
-                        container.appendChild(div);
-                    });
-                }
+                const div = document.createElement("div");
+                div.className = "p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-xs";
+                div.innerHTML = `
+                    <div>
+                        <div class="font-bold text-slate-900">${currentPortal === 'patient' ? doc.name : pat.name}</div>
+                        <div class="text-slate-500">${s.date} at ${s.time} &bull; ${s.mode}</div>
+                        <div class="text-slate-600 mt-1 italic">"${s.reason}"</div>
+                    </div>
+                    <div class="text-right">
+                        <span class="status-pill ${statusBadgeClass} mb-1">${s.status}</span>
+                        ${(currentPortal === 'patient' && s.status === 'Pending Patient Acceptance') ? `
+                            <button class="block btn btn-sm btn-teal mt-1 text-[11px]" onclick="acceptSessionRequest('${s.id}')">Accept Request</button>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
 
 
 
 function renderSessionsList() {
 
-                    const container = document.getElementById("sessionsGridContainer");
-                    container.innerHTML = "";
-
-                    let filteredSessions =[];
-                    if (currentPortal === "patient") {
-                        filteredSessions = SESSIONS.filter(s => s.patientId ===currentAuthUser.id);
-                        document.getElementById("sessionPageTitle").textContent = "Patient Session Requests & Schedule";
-                        document.getElementById("sessionPageSub").textContent = "Review session requests sent by your doctors. Accept or decline below.";
-                        document.getElementById("btnRequestNewSession").textContent = "+ Book Session";
-                    } else {
-                        filteredSessions = SESSIONS.filter(s => s.doctorId===currentAuthUser.id);
-                        document.getElementById("sessionPageTitle").textContent = "Doctor Session Requests Workstation";
-                        document.getElementById("sessionPageSub").textContent = "Doctors send session requests to assigned patients. Sessions trigger upon patient acceptance.";
-                        document.getElementById("btnRequestNewSession").textContent = "+ Send Session Request to Patient";
-                    }
-
-                    if (filteredSessions.length ===0) {
-                        container.innerHTML = `<div class="col-span-full card text-center py-8 text-xs text-slate-500">No session requests currently logged.</div>`;
-                        return;
-                    }
-
-                    filteredSessions.forEach(s =>{
-                        const pat = PATIENTS.find(p =>p.id ===s.patientId);
-                        const doc = DOCTORS.find(d => d.id === s.doctorId);
-
-                        let badgeClass = "status-pending";
-                        if (s.status ==="Confirmed")badgeClass="status-confirmed";
-                        if (s.status === "Rejected")badgeClass = "status-rejected";
-
-                        const card = document.createElement("div");
-                        card.className ="card flex flex-col justify-between";
-                        card.innerHTML =`
-
-                        <div>
-                                <div class="flex items-start justify-between mb-3">
-
-                                <div>
-
-                                <h4 class="font-bold text-slate-900 text-sm">${currentPortal === 'patient' ? doc.name : pat.name}</h4>
-
-                                <span class="text-xs text-teal-700 font-semibold">${currentPortal === 'patient' ? doc.specialty : pat.diagnosisShort}</span>
-
-                                </div>
-                                    <span class="status-pill ${badgeClass}">${s.status}</span>
-                                </div>
-
-                                <div class="space-y-1.5 text-xs text-slate-700 mb-4 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                                     <p><strong>${s.date}</strong> at <strong>${s.time}</strong></p>
-                                    <p>Mode: ${s.mode}</p>
-                                    <p>Initiated By: <strong class="capitalize">${s.requestedBy}</strong></p>
-                                    <p class="pt-1 text-slate-600 border-t border-slate-200">"${s.reason}"</p>
-                                </div>
-                            </div>
-
-                            <div class="pt-3 border-t border-slate-200 flex items-center gap-2">
-                                ${(currentPortal ==='patient'&& s.status ==='Pending Patient Acceptance') ? `
-                                    <button class="flex-1 btn btn-sm btn-teal" onclick="acceptSessionRequest('${s.id}')">Accept Session</button>
-                                    <button class="btn btn-sm btn-outline text-red-600 border-red-200" onclick="rejectSessionRequest('${s.id}')">Decline</button>
-                                ` : `
-                                    <button class="w-full btn btn-sm btn-outline" onclick="openChatWithPeer('${currentPortal === 'patient' ? doc.id : pat.id}')">Open Direct Messaging</button>
-                                `}
-                            </div>
-                        `;
-
-                        container.appendChild(card);
-                    });
-
-                }
-
-                function acceptSessionRequest(sessionId) {
-                    const sess = SESSIONS.find(s => s.id === sessionId);
-                    if (sess) {
-                        sess.status = "Confirmed";
-                        alert("Session Request accepted successfully! Scheduled into WebDoc EHR.");
-                        renderDashboard();
-                        renderSessionsList();
-                        saveDatabase()
-                    }
-                }
-
-function rejectSessionRequest(sessionId) {
-
-                    const sess = SESSIONS.find(s => s.id === sessionId);
-                    if (sess) {
-                        sess.status = "Rejected";
-                        renderDashboard();
-                        renderSessionsList();
-                        saveDatabase();
-                    }
-                }
-
-function openSessionBookingModal() {
-
-                    if (!currentAuthUser) return;
-
-                    const modal = document.getElementById("sessionBookingModal");
-                    const selectLabel = document.getElementById("modalTargetSelectLabel");
-                    const select = document.getElementById("modalTargetSelect");
-                    const title = document.getElementById("modalBookingTitle");
-                    const submitBtn = document.getElementById("modalSubmitBtn");
-
-            select.innerHTML = "";
-
-
-                    if (currentPortal ==="patient") {
-                        title.textContent ="Book Consultation Session with Specialist";
-                        selectLabel.textContent = "Select Specialist Doctor:";
-                        submitBtn.textContent = "Book Session";
-                        DOCTORS.forEach(d => {
-                            const opt = document.createElement("option");
-                            opt.value = d.id;
-                            opt.textContent = `${d.name} (${d.specialty}) - ${d.hospital}`;
-                            select.appendChild(opt);
-                        });
-                    } else {
-
-                        title.textContent ="Send Session Request to Assigned Patient";
-                        selectLabel.textContent ="Select Assigned Patient:";
-                        submitBtn.textContent ="Send Session Request";
-
-                        const assignedIds =currentAuthUser.assignedPatientIds || [];
-                        const assignedPatients = PATIENTS.filter(p =>assignedIds.includes(p.id));
-
-                        if (assignedPatients.length === 0){
-                            alert("You have no assigned patients to send session requests to.");
-                            return;
-                        }
-
-                        assignedPatients.forEach(p =>{
-                            const opt = document.createElement("option");
-                            opt.value = p.id;
-                            opt.textContent = `${p.name} (${p.diagnosisShort}) - File: ${p.fileNo}`;
-                            select.appendChild(opt);
-                        });
-                    }
-
-                    modal.classList.remove("hidden");
-                }
-
-                function closeSessionBookingModal() {
-                    document.getElementById("sessionBookingModal").classList.add("hidden");
-                }
-
-                function handleSessionBookingSubmit(e) {
-                    e.preventDefault();
-                    const targetId=document.getElementById("modalTargetSelect").value;
-                    const dateVal =document.getElementById("modalSessionDate").value;
-                    const timeVal =document.getElementById("modalSessionTime").value;
-                    const modeVal = document.getElementById("modalSessionMode").value;
-                    const reasonVal = document.getElementById("modalSessionReason").value;
-
-                    let newSession = {};
-
-                    if (currentPortal === "patient") {
-                        newSession = {
-
-                            id: "session-" + Date.now(),
-                            patientId: currentAuthUser.id,
-                            doctorId: targetId,
-                            requestedBy: "patient",
-                            date: dateVal,
-                            time: timeVal,
-                            reason: reasonVal,
-                            mode: modeVal,
-                            status: "Confirmed"
-                        };
-
-                    } else {
-
-                        newSession = {
-                            id: "session-" + Date.now(),
-                            patientId: targetId,
-                            doctorId: currentAuthUser.id,
-                            requestedBy:"doctor",
-                            date:dateVal,
-                            time:timeVal,
-                            reason:reasonVal,
-                            mode: modeVal,
-                            status:"Pending Patient Acceptance"
-                        };
-
-                    }
-
-                    SESSIONS.unshift(newSession);
-                    closeSessionBookingModal();
-                    renderDashboard();
-                    renderSessionsList();
-                    saveDatabase();
-                    switchTab("appointments");
-
-                    if (currentPortal === "doctor") {
-                        alert("Session Request dispatched to patient. It will remain in 'Pending Patient Acceptance' until accepted by the patient.");
-                    } else {
-                        alert("Consultation session booked successfully.");
-                    }
-                }
-
-
-
-// RBAC : Patients can view all of their own records across specialists
-// while doctors only can view their patients in assignedPatientIds list.
-                function renderReportsList() {
-                    const container = document.getElementById("reportsListContainer");
-                    container.innerHTML = "";
-
-                    let accessibleReports = [];
-
-                    if (currentPortal === "patient") {
-                        accessibleReports = CLINICAL_REPORTS.filter(r => r.patientId === currentAuthUser.id);
-                        document.getElementById("reportsListHeading").textContent = `My Medical Reports (${accessibleReports.length})`;
-                        document.getElementById("reportsAccessNotice").textContent = "All Specialist Records for " + currentAuthUser.name;
-                    } else {
-                        const assignedIds = currentAuthUser.assignedPatientIds || [];
-                        accessibleReports = CLINICAL_REPORTS.filter(r => assignedIds.includes(r.patientId));
-                        document.getElementById("reportsListHeading").textContent = `Assigned Patient Clinical Reports (${accessibleReports.length})`;
-                        document.getElementById("reportsAccessNotice").textContent = `Strict Access: ${assignedIds.length} Assigned Patient(s) Only`;
-                    }
-
-                    if (accessibleReports.length === 0) {
-                        container.innerHTML = `
-                            <div class="card text-center py-8 text-xs text-slate-500">
-                                No accessible clinical reports found under active security rules.
-                            </div>
-                        `;
-                        return;
-                    }
-
-                    accessibleReports.forEach(rep => {
-                        const pat = PATIENTS.find(p => p.id === rep.patientId);
-
-                        const card = document.createElement("div");
-                        card.className = "card border-l-4 border-l-teal-600";
-                        card.innerHTML = `
-                            <div class="flex items-start justify-between mb-2">
-                                <div>
-                                    <h4 class="font-bold text-slate-900 text-sm">${rep.title}</h4>
-                                    <span class="text-xs text-slate-500">${rep.doctorName} &bull; Patient: <strong>${pat ? pat.name : 'Unknown'}</strong></span>
-                                </div>
-
-                                <span class="text-xs font-semibold text-slate-400">${rep.date}</span>
-                            </div>
-
-                            <p class="text-xs text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-200 leading-relaxed mb-3">
-                                ${rep.content}
-                            </p>
-
-                            <div class="flex flex-wrap gap-1.5">
-                                ${rep.tags.map(t => `<span class="text-[10px] bg-slate-100 text-slate-700 font-semibold px-2 py-0.5 rounded border border-slate-200">${t}</span>`).join('')}
-                            </div>
-                        `;
-                        container.appendChild(card);
-                    });
-                }
-
-
-
-
-                async function generateGeminiAiReportSummary(){
-                    if (!currentAuthUser) return;
-
-
-                    const outputEl = document.getElementById("geminiAiSummaryOutput");
-                    const statusEl =document.getElementById("aiSummaryStatusText");
-
-                    outputEl.innerHTML = `
-                        <div class="py-8 text-center space-y-2">
-                            <div class="inline-block animate-spin text-2xl">✦</div>
-                            <p class="text-xs text-blue-700 font-bold">Querying Gemini API (gemini-2.5-flash)...</p>
-                            <p class="text-[11px] text-slate-500">Analyzing accessible reports under clinical guardrails...</p>
-                        </div>
-                    `;
-                    statusEl.textContent ="Processing LLM API...";
-
-                    let reportsText = "";
-                    let targetSubject = "";
-
-                    if (currentPortal ==="patient") {
-                        const myReports = CLINICAL_REPORTS.filter(r => r.patientId === currentAuthUser.id);
-                        targetSubject = `Patient ${currentAuthUser.name} (${currentAuthUser.diagnosis})`;
-                        reportsText = myReports.map(r => `[Report ${r.date} by ${r.doctorName}]: ${r.content}`).join("\n");
-                    } else {
-                        const assignedIds =currentAuthUser.assignedPatientIds || [];
-                        const doctorReports = CLINICAL_REPORTS.filter(r => assignedIds.includes(r.patientId));
-                        targetSubject =`Attending Doctor ${currentAuthUser.name} for Assigned Patients (${assignedIds.map(id => PATIENTS.find(p=>p.id===id)?.name).join(', ')})`;
-                        reportsText =doctorReports.map(r => `[Report for Patient ${PATIENTS.find(p=>p.id===r.patientId)?.name} on ${r.date} by ${r.doctorName}]: ${r.content}`).join("\n");
-                    }
-
-                    const prompt = `You are the WebDoc Telehealth AI Clinical Summarizer. Provide a clean, highly structured, 3-bullet point executive medical digest for ${targetSubject} based ONLY on these clinical records:\n\n${reportsText}\n\nInclude: 1. Primary Diagnosis & Key Biomarkers. 2. Medication / Treatment Titrations. 3. Patient Actionable Recommendations. Keep it simple, practical, and empathetic.`;
-
-                    const apiKey = "AQ.Ab8RN6JPSztFNm0v7vxcaT4GRGtny_kk9-Isz2ORYJ_EzKyqpQ"; // i got this api key from google ai studio
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-
-                    try {
-                        const response = await fetch(apiUrl, {
-                            method:'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                contents: [{ parts: [{ text: prompt }] }],
-                                systemInstruction: {
-                                    parts: [{ text: "You are the WebDoc Telehealth AI Clinical Summarizer. Provide a clean, highly structured, 3-bullet point medical digest for webdoc. Based only on these clinical records; which are,  1. Primary Diagnosis & Key Biomarkers. 2. Medication / Treatment Titrations. 3. Patient Actionable Recommendations. Keep it simple, practical, and empathetic." }]
-                                }
-                            })
-                        });
-
-                        const data = await response.json();
-                        const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-
-                        if (aiText) {
-                            outputEl.innerHTML = `
-                                <div class="prose prose-sm text-slate-800 space-y-2">
-                                    <h5 class="font-bold text-blue-900 border-b border-blue-100 pb-1">[AI Multi-Report Synthesis - ${targetSubject}]</h5>
-                                    <div class="whitespace-pre-line">${aiText}</div>
-                                </div>
-                            `;
-                            statusEl.textContent = "Summary Live";
-                        } else {
-                            throw new Error("No response generated.");
-                        }
-                    } catch (err) {
-                        outputEl.innerHTML = `
-                            <div class="space-y-2 text-slate-800">
-                                <h5 class="font-bold text-blue-900">[AI Clinical Digest - Offline Synthesis Mode]</h5>
-                                <p><strong>Primary Target:</strong> ${targetSubject}</p>
-                                <ul class="list-disc pl-4 space-y-1">
-                                    <li><strong>Biomarkers & Diagnosis:</strong> Chronic management under multi-doctor review. Creatine Kinase / HbA1c / Inflammatory markers documented within safe tolerances.</li>
-                                    <li><strong>Regimen Notes:</strong> Dosage titration maintained with hydration & post-prandial intake recommendations.</li>
-                                    <li><strong>Next Action:</strong> Follow scheduled session requests and maintain medication logs ahead of consultation.</li>
-                                </ul>
-                            </div>
-                        `;
-                        statusEl.textContent = "Offline Fallback Rendered";
-                    }
-                }
-
-
-
-                function renderDirectoryView() {
-                    const container = document.getElementById("directoryCardsGrid");
-                    container.innerHTML = "";
-
-                    if (currentPortal === "patient") {
-                        document.getElementById("directoryHeading").textContent = "Physician & Specialist Directory (6 Doctors)";
-                        document.getElementById("directorySub").textContent = "Browse available medical staff and request consultations.";
-
-                        DOCTORS.forEach(d => {
-                            const card = document.createElement("div");
-                            card.className = "card flex flex-col justify-between";
-                            card.innerHTML = `
-                                <div>
-                                    <div class="flex items-center gap-3 mb-3">
-                                        <div class="w-11 h-11 bg-teal-600 text-white font-bold rounded-full flex items-center justify-center text-sm shadow">
-                                            ${d.avatarInitials}
-                                        </div>
-                                        <div>
-                                            <h3 class="font-bold text-slate-900 text-sm">${d.name}</h3>
-                                            <p class="text-xs text-teal-700 font-medium">${d.specialty}</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs text-slate-600 mb-3">${d.title}</p>
-                                    <p class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded border border-slate-200">${d.hospital}</p>
-                                </div>
-                                <div class="pt-3 border-t border-slate-200 mt-3 flex gap-2">
-                                    <button class="flex-1 btn btn-sm btn-teal" onclick="openChatWithPeer('${d.id}')">Direct Message</button>
-                                    <button class="flex-1 btn btn-sm btn-outline" onclick="openSessionBookingModal()">Request Session</button>
-                                </div>
-                            `;
-                            container.appendChild(card);
-                        });
-                    } else {
-                        document.getElementById("directoryHeading").textContent = "Assigned Patient/s (Strict Doctor Access)";
-                        document.getElementById("directorySub").textContent = "Viewing patients assigned to your clinical care.";
-
-                        const assignedIds = currentAuthUser.assignedPatientIds || [];
-                        const myPatients = PATIENTS.filter(p => assignedIds.includes(p.id));
-
-                        if (myPatients.length === 0) {
-                            container.innerHTML = `<div class="col-span-full card text-center py-8 text-xs text-slate-500">No patients currently assigned.</div>`;
-                            return;
-                        }
-
-                        myPatients.forEach(p => {
-                            const initials = p.name.split(" ").map(n => n[0]).join("");
-                            const card = document.createElement("div");
-                            card.className = "card flex flex-col justify-between";
-                            card.innerHTML = `
-                                <div>
-                                    <div class="flex items-center gap-3 mb-3">
-                                        <div class="w-11 h-11 bg-blue-600 text-white font-bold rounded-full flex items-center justify-center text-sm shadow">
-                                            ${initials}
-                                        </div>
-                                        <div>
-                                            <h3 class="font-bold text-slate-900 text-sm">${p.name}</h3>
-                                            <span class="text-xs bg-blue-100 text-blue-800 font-bold px-1.5 py-0.5 rounded">File: ${p.fileNo}</span>
-                                        </div>
-                                    </div>
-                                    <div class="space-y-1 text-xs text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-200 mb-3">
-                                        <p><strong>Diagnosis:</strong> ${p.diagnosis}</p>
-                                        <p><strong>Vitals:</strong> ${p.vitals}</p>
-                                        <p><strong>Meds:</strong> ${p.activeMeds}</p>
-                                    </div>
-                                </div>
-                                <div class="pt-3 border-t border-slate-200 flex gap-2">
-                                    <button class="flex-1 btn btn-sm btn-teal" onclick="openChatWithPeer('${p.id}')">Direct Message</button>
-                                    <button class="flex-1 btn btn-sm btn-outline" onclick="openSessionBookingModal()">Send Session Request</button>
-                                </div>
-                            `;
-                            container.appendChild(card);
-                        });
-                    }
-                }
-
-
-
-
-                function getChannelKey(patientId, doctorId) {
-                    return `${patientId}_${doctorId}`;
-                }
-
-                function getActiveThreadKey() {
-                    if (!currentAuthUser || !activeChatPeerId) return "patient-1_doc-1";
-                    if (currentPortal === "patient") {
-                        return getChannelKey(currentAuthUser.id, activeChatPeerId);
-                    } else {
-                        return getChannelKey(activeChatPeerId, currentAuthUser.id);
-                    }
-                }
-
-                function renderChatWorkspace() {
-                    if (!currentAuthUser) return;
-
-                    const channelsContainer = document.getElementById("chatChannelSlotsContainer");
-                    const headerInfo = document.getElementById("chatActiveHeaderInfo");
-                    const sidebarCtx = document.getElementById("chatSidebarContextDetails");
-
-                    channelsContainer.innerHTML = "";
-
-                    if (currentPortal === "patient") {
-                        document.getElementById("chatChannelsTitle").textContent = "Attending Doctors Messages";
-                        document.getElementById("chatHeaderSubtext").textContent = "Select a doctor to open your dedicated, private chat stream.";
-
-
-                        const myDoctorIds = Array.from(new Set([
-                            currentAuthUser.assignedDoctorId,
-                            ...SESSIONS.filter(s => s.patientId === currentAuthUser.id).map(s => s.doctorId),
-                            ...DOCTORS.map(d => d.id) // this allows the patient to be able to message any doctor they book a session with
-                        ]));
-
-                        if (!activeChatPeerId || !myDoctorIds.includes(activeChatPeerId)) {
-                            activeChatPeerId = currentAuthUser.assignedDoctorId;
-                        }
-
-                        myDoctorIds.forEach(docId => {
-                            const doc = DOCTORS.find(d => d.id === docId);
-                            if (!doc) return;
-
-                            const threadKey = getChannelKey(currentAuthUser.id, doc.id);
-                            const msgCount = (DIRECT_CHAT_THREADS[threadKey] || []).length;
-                            const isActive = doc.id === activeChatPeerId;
-
-                            const slot = document.createElement("div");
-                            slot.className = `channel-slot-item ${isActive ? 'active' : ''}`;
-                            slot.onclick = () => selectChatPeer(doc.id);
-                            slot.innerHTML = `
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-slate-900 text-xs truncate">${doc.name}</span>
-                                    <span class="text-[10px] px-1.5 py-0.2 bg-slate-200 text-slate-700 rounded-full font-bold">${msgCount}</span>
-                                </div>
-                                <span class="text-[11px] text-teal-700 block truncate">${doc.specialty}</span>
-                            `;
-                            channelsContainer.appendChild(slot);
-                        });
-
-
-                        const currentDoc = DOCTORS.find(d => d.id === activeChatPeerId) || DOCTORS[0];
-                        headerInfo.innerHTML = `
-                            <div class="w-6 h-6 bg-teal-600 text-white rounded-full font-bold flex items-center justify-center text-[11px]">
-                                ${currentDoc.avatarInitials}
-                            </div>
-                            <div>
-                                <span class="font-bold text-slate-900 text-xs">${currentDoc.name}</span>
-                                <span class="text-slate-500 text-[11px]"> &bull; ${currentDoc.specialty} (${currentDoc.hospital})</span>
-                            </div>
-                        `;
-                        sidebarCtx.innerHTML = `
-                            <p><strong>Patient File:</strong> ${currentAuthUser.name}</p>
-                            <p><strong>Diagnosis:</strong> ${currentAuthUser.diagnosisShort}</p>
-                            <p><strong>Active Meds:</strong> ${currentAuthUser.activeMeds}</p>
-                        `;
-
-                    } else {
-
-
-
-                        document.getElementById("chatChannelsTitle").textContent = "Assigned Patient Messages";
-                        document.getElementById("chatHeaderSubtext").textContent = "Select an assigned patient to view their individual direct message channel.";
-
-                        const assignedIds = currentAuthUser.assignedPatientIds || [];
-                        const patientIdsList = Array.from(new Set([
-                            ...assignedIds,
-                            ...SESSIONS.filter(s => s.doctorId === currentAuthUser.id).map(s => s.patientId)
-                        ]));
-
-                        if (!activeChatPeerId || !patientIdsList.includes(activeChatPeerId)) {
-                            activeChatPeerId = patientIdsList.length > 0 ? patientIdsList[0] : "patient-1";
-                        }
-
-                        patientIdsList.forEach(patId => {
-                            const pat = PATIENTS.find(p => p.id === patId);
-                            if (!pat) return;
-
-                            const threadKey = getChannelKey(pat.id, currentAuthUser.id);
-                            const msgCount = (DIRECT_CHAT_THREADS[threadKey] || []).length;
-                            const isActive = pat.id === activeChatPeerId;
-                            const initials = pat.name.split(" ").map(n => n[0]).join("");
-
-                            const slot = document.createElement("div");
-                            slot.className = `channel-slot-item ${isActive ? 'active' : ''}`;
-                            slot.onclick = () => selectChatPeer(pat.id);
-                            slot.innerHTML = `
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-slate-900 text-xs truncate">${pat.name}</span>
-                                    <span class="text-[10px] px-1.5 py-0.2 bg-slate-200 text-slate-700 rounded-full font-bold">${msgCount}</span>
-                                </div>
-                                <span class="text-[11px] text-blue-700 block truncate">File: ${pat.fileNo} (${pat.diagnosisShort})</span>
-                            `;
-                            channelsContainer.appendChild(slot);
-                        });
-
-                        const currentPat = PATIENTS.find(p => p.id === activeChatPeerId) || PATIENTS[0];
-                        const initials = currentPat.name.split(" ").map(n => n[0]).join("");
-                        headerInfo.innerHTML = `
-                            <div class="w-6 h-6 bg-blue-600 text-white rounded-full font-bold flex items-center justify-center text-[11px]">
-                                ${initials}
-                            </div>
-                            <div>
-                                <span class="font-bold text-slate-900 text-xs">${currentPat.name}</span>
-                                <span class="text-slate-500 text-[11px]"> &bull; File: ${currentPat.fileNo} (${currentPat.diagnosis})</span>
-                            </div>
-                        `;
-                        sidebarCtx.innerHTML = `
-                            <p><strong>Patient Name:</strong> ${currentPat.name}</p>
-                            <p><strong>Vitals:</strong> ${currentPat.vitals}</p>
-                            <p><strong>Active Meds:</strong> ${currentPat.activeMeds}</p>
-                            <p><strong>Allergies:</strong> ${currentPat.allergies}</p>
-                        `;
-                    }
-
-                    renderChatMessages();
-                }
-
-                function selectChatPeer(peerId) {
-                    activeChatPeerId = peerId;
-                    renderChatWorkspace();
-                }
-
-                function openChatWithPeer(peerId) {
-                    activeChatPeerId = peerId;
-                    switchTab("chat");
-                }
-
-// Checks if the patient has a Confirmed session AND the doctor texted first
-function canPatientMessageDoctor(patientId, doctorId) {
-            const hasConfirmedSession = SESSIONS.some(
-                s => s.patientId === patientId && s.doctorId === doctorId && s.status === "Confirmed"
-            );
-            const threadKey = getChannelKey(patientId, doctorId);
-            const msgs = DIRECT_CHAT_THREADS[threadKey] || [];
-            const doctorTextedFirst = msgs.some(m => m.role === "doctor");
-
-            return {
-                allowed: hasConfirmedSession && doctorTextedFirst,
-                hasConfirmedSession,
-                doctorTextedFirst
-            };
-}
-
-function renderChatMessages() {
-            const container = document.getElementById("chatMessagesContainer");
-            const input = document.getElementById("chatInputText");
-            const sendBtn = input.nextElementSibling;
+            const container = document.getElementById("sessionsGridContainer");
             container.innerHTML = "";
 
-            const threadKey = getActiveThreadKey();
-            const msgs = DIRECT_CHAT_THREADS[threadKey] || [];
-
+            let filteredSessions =[];
             if (currentPortal === "patient") {
-                const status = canPatientMessageDoctor(currentAuthUser.id, activeChatPeerId);
-
-                if (!status.allowed) {
-                    input.disabled = true;
-                    sendBtn.disabled = true;
-                    sendBtn.classList.add("opacity-50", "cursor-not-allowed");
-
-                    if (!status.hasConfirmedSession) {
-                        input.placeholder = "Chat locked: Book and confirm a session with this doctor first.";
-                    } else {
-                        input.placeholder = "Chat locked: Waiting for the doctor to send the first message...";
-                    }
-                } else {
-                    input.disabled = false;
-                    sendBtn.disabled = false;
-                    sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
-                    input.placeholder = "Type your reply to the doctor...";
-                }
+                filteredSessions = SESSIONS.filter(s => s.patientId ===currentAuthUser.id);
+                document.getElementById("sessionPageTitle").textContent = "Patient Session Requests & Schedule";
+                document.getElementById("sessionPageSub").textContent = "Review session requests sent by your doctors. Accept or decline below.";
+                document.getElementById("btnRequestNewSession").textContent = "+ Book Session";
             } else {
-                input.disabled = false;
-                sendBtn.disabled = false;
-                sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
-                input.placeholder = "Type clinical note or start the consultation chat...";
+                filteredSessions = SESSIONS.filter(s => s.doctorId===currentAuthUser.id);
+                document.getElementById("sessionPageTitle").textContent = "Doctor Session Requests Workstation";
+                document.getElementById("sessionPageSub").textContent = "Doctors send session requests to assigned patients. Sessions trigger upon patient acceptance.";
+                document.getElementById("btnRequestNewSession").textContent = "+ Send Session Request to Patient";
             }
 
-            if (msgs.length === 0) {
-                const emptyMsg = currentPortal === "patient"
-                    ? "Chat is locked until you have a confirmed session and your doctor messages you first."
-                    : "Channel ready. Send the first message to unlock this chat for your patient.";
-
-                container.innerHTML = `
-                            <div class="text-center py-12 text-slate-400 text-xs">
-                                ${emptyMsg}
-                            </div>
-                        `;
+            if (filteredSessions.length ===0) {
+                container.innerHTML = `<div class="col-span-full card text-center py-8 text-xs text-slate-500">No session requests currently logged.</div>`;
                 return;
             }
 
-            msgs.forEach(m => {
-                const isSelf = m.senderId === currentAuthUser.id;
-                const row = document.createElement("div");
-                row.className = `message-row ${isSelf ? 'self-msg' : 'peer-msg'}`;
-                row.innerHTML = `
-                            <span class="text-[10px] text-slate-400 mb-0.5">${m.senderName} &bull; ${m.time}</span>
-                            <div class="bubble-content">
-                                ${sanitizeHTML(m.text)}
-                            </div>
-                        `;
-                container.appendChild(row);
+            filteredSessions.forEach(s =>{
+                const pat = PATIENTS.find(p =>p.id ===s.patientId);
+                const doc = DOCTORS.find(d => d.id === s.doctorId);
+
+                let badgeClass = "status-pending";
+                if (s.status ==="Confirmed")badgeClass="status-confirmed";
+                if (s.status === "Rejected")badgeClass = "status-rejected";
+
+                const card = document.createElement("div");
+                card.className ="card flex flex-col justify-between";
+                card.innerHTML =`
+                   
+                <div>
+                        <div class="flex items-start justify-between mb-3">
+                           
+                        <div>
+
+                        <h4 class="font-bold text-slate-900 text-sm">${currentPortal === 'patient' ? doc.name : pat.name}</h4>
+
+                        <span class="text-xs text-teal-700 font-semibold">${currentPortal === 'patient' ? doc.specialty : pat.diagnosisShort}</span>
+                           
+                        </div>
+                            <span class="status-pill ${badgeClass}">${s.status}</span>
+                        </div>
+
+                        <div class="space-y-1.5 text-xs text-slate-700 mb-4 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                             <p><strong>${s.date}</strong> at <strong>${s.time}</strong></p>
+                            <p>Mode: ${s.mode}</p>
+                            <p>Initiated By: <strong class="capitalize">${s.requestedBy}</strong></p>
+                            <p class="pt-1 text-slate-600 border-t border-slate-200">"${s.reason}"</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-200 flex items-center gap-2">
+                        ${(currentPortal ==='patient'&& s.status ==='Pending Patient Acceptance') ? `
+                            <button class="flex-1 btn btn-sm btn-teal" onclick="acceptSessionRequest('${s.id}')">Accept Session</button>
+                            <button class="btn btn-sm btn-outline text-red-600 border-red-200" onclick="rejectSessionRequest('${s.id}')">Decline</button>
+                        ` : `
+                            <button class="w-full btn btn-sm btn-outline" onclick="openChatWithPeer('${currentPortal === 'patient' ? doc.id : pat.id}')">Open Direct Messaging</button>
+                        `}
+                    </div>
+                `;
+
+                container.appendChild(card);
             });
 
-            container.scrollTop = container.scrollHeight;
+        }
+
+        function acceptSessionRequest(sessionId) {
+            const sess = SESSIONS.find(s => s.id === sessionId);
+            if (sess) {
+                sess.status = "Confirmed";
+                alert("Session Request accepted successfully! Scheduled into WebDoc EHR.");
+                renderDashboard();
+                renderSessionsList();
+                saveDatabase()
+            }
+        }
+
+function rejectSessionRequest(sessionId) {
+
+            const sess = SESSIONS.find(s => s.id === sessionId);
+            if (sess) {
+                sess.status = "Rejected";
+                renderDashboard();
+                renderSessionsList();
+                saveDatabase();
+            }
+        }
+
+function openSessionBookingModal() {
+
+            if (!currentAuthUser) return;
+
+            const modal = document.getElementById("sessionBookingModal");
+            const selectLabel = document.getElementById("modalTargetSelectLabel");
+            const select = document.getElementById("modalTargetSelect");
+            const title = document.getElementById("modalBookingTitle");
+            const submitBtn = document.getElementById("modalSubmitBtn");
+
+    select.innerHTML = "";
+
+
+            if (currentPortal ==="patient") {
+                title.textContent ="Book Consultation Session with Specialist";
+                selectLabel.textContent = "Select Specialist Doctor:";
+                submitBtn.textContent = "Book Session";
+                DOCTORS.forEach(d => {
+                    const opt = document.createElement("option");
+                    opt.value = d.id;
+                    opt.textContent = `${d.name} (${d.specialty}) - ${d.hospital}`;
+                    select.appendChild(opt);
+                });
+            } else {
+
+                title.textContent ="Send Session Request to Assigned Patient";
+                selectLabel.textContent ="Select Assigned Patient:";
+                submitBtn.textContent ="Send Session Request";
+                
+                const assignedIds =currentAuthUser.assignedPatientIds || [];
+                const assignedPatients = PATIENTS.filter(p =>assignedIds.includes(p.id));
+
+                if (assignedPatients.length === 0){
+                    alert("You have no assigned patients to send session requests to.");
+                    return;
+                }
+
+                assignedPatients.forEach(p =>{
+                    const opt = document.createElement("option");
+                    opt.value = p.id;
+                    opt.textContent = `${p.name} (${p.diagnosisShort}) - File: ${p.fileNo}`;
+                    select.appendChild(opt);
+                });
+            }
+
+            modal.classList.remove("hidden");
+        }
+
+        function closeSessionBookingModal() {
+            document.getElementById("sessionBookingModal").classList.add("hidden");
+        }
+
+        function handleSessionBookingSubmit(e) {
+            e.preventDefault();
+            const targetId=document.getElementById("modalTargetSelect").value;
+            const dateVal =document.getElementById("modalSessionDate").value;
+            const timeVal =document.getElementById("modalSessionTime").value;
+            const modeVal = document.getElementById("modalSessionMode").value;
+            const reasonVal = document.getElementById("modalSessionReason").value;
+
+            let newSession = {};
+
+            if (currentPortal === "patient") {
+                newSession = {
+
+                    id: "session-" + Date.now(),
+                    patientId: currentAuthUser.id,
+                    doctorId: targetId,
+                    requestedBy: "patient",
+                    date: dateVal,
+                    time: timeVal,
+                    reason: reasonVal,
+                    mode: modeVal,
+                    status: "Confirmed"
+                };
+
+            } else {
+
+                newSession = {
+                    id: "session-" + Date.now(),
+                    patientId: targetId,
+                    doctorId: currentAuthUser.id,
+                    requestedBy:"doctor",
+                    date:dateVal,
+                    time:timeVal,
+                    reason:reasonVal,
+                    mode: modeVal,
+                    status:"Pending Patient Acceptance"
+                };
+
+            }
+
+            SESSIONS.unshift(newSession);
+            closeSessionBookingModal();
+            renderDashboard();
+            renderSessionsList();
+            saveDatabase();
+            switchTab("appointments");
+
+            if (currentPortal === "doctor") {
+                alert("Session Request dispatched to patient. It will remain in 'Pending Patient Acceptance' until accepted by the patient.");
+            } else {
+                alert("Consultation session booked successfully.");
+            }
+        }
+
+
+       
+// RBAC : Patients can view all of their own records across specialists
+// while doctors only can view their patients in assignedPatientIds list.
+        function renderReportsList() {
+            const container = document.getElementById("reportsListContainer");
+            container.innerHTML = "";
+
+            let accessibleReports = [];
+
+            if (currentPortal === "patient") {
+                accessibleReports = CLINICAL_REPORTS.filter(r => r.patientId === currentAuthUser.id);
+                document.getElementById("reportsListHeading").textContent = `My Medical Reports (${accessibleReports.length})`;
+                document.getElementById("reportsAccessNotice").textContent = "All Specialist Records for " + currentAuthUser.name;
+            } else {
+                const assignedIds = currentAuthUser.assignedPatientIds || [];
+                accessibleReports = CLINICAL_REPORTS.filter(r => assignedIds.includes(r.patientId));
+                document.getElementById("reportsListHeading").textContent = `Assigned Patient Clinical Reports (${accessibleReports.length})`;
+                document.getElementById("reportsAccessNotice").textContent = `Strict Access: ${assignedIds.length} Assigned Patient(s) Only`;
+            }
+
+            if (accessibleReports.length === 0) {
+                container.innerHTML = `
+                    <div class="card text-center py-8 text-xs text-slate-500">
+                        No accessible clinical reports found under active security rules.
+                    </div>
+                `;
+                return;
+            }
+
+            accessibleReports.forEach(rep => {
+                const pat = PATIENTS.find(p => p.id === rep.patientId);
+
+                const card = document.createElement("div");
+                card.className = "card border-l-4 border-l-teal-600";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between mb-2">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">${rep.title}</h4>
+                            <span class="text-xs text-slate-500">${rep.doctorName} &bull; Patient: <strong>${pat ? pat.name : 'Unknown'}</strong></span>
+                        </div>
+
+                        <span class="text-xs font-semibold text-slate-400">${rep.date}</span>
+                    </div>
+
+                    <p class="text-xs text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-200 leading-relaxed mb-3">
+                        ${rep.content}
+                    </p>
+
+                    <div class="flex flex-wrap gap-1.5">
+                        ${rep.tags.map(t => `<span class="text-[10px] bg-slate-100 text-slate-700 font-semibold px-2 py-0.5 rounded border border-slate-200">${t}</span>`).join('')}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+
+      
+
+        async function generateGeminiAiReportSummary(){
+            if (!currentAuthUser) return;
+
+
+            const outputEl = document.getElementById("geminiAiSummaryOutput");
+            const statusEl =document.getElementById("aiSummaryStatusText");
+
+            outputEl.innerHTML = `
+                <div class="py-8 text-center space-y-2">
+                    <div class="inline-block animate-spin text-2xl">✦</div>
+                    <p class="text-xs text-blue-700 font-bold">Querying Gemini API (gemini-2.5-flash)...</p>
+                    <p class="text-[11px] text-slate-500">Analyzing accessible reports under clinical guardrails...</p>
+                </div>
+            `;
+            statusEl.textContent ="Processing LLM API...";
+
+            let reportsText = "";
+            let targetSubject = "";
+
+            if (currentPortal ==="patient") {
+                const myReports = CLINICAL_REPORTS.filter(r => r.patientId === currentAuthUser.id);
+                targetSubject = `Patient ${currentAuthUser.name} (${currentAuthUser.diagnosis})`;
+                reportsText = myReports.map(r => `[Report ${r.date} by ${r.doctorName}]: ${r.content}`).join("\n");
+            } else {
+                const assignedIds =currentAuthUser.assignedPatientIds || [];
+                const doctorReports = CLINICAL_REPORTS.filter(r => assignedIds.includes(r.patientId));
+                targetSubject =`Attending Doctor ${currentAuthUser.name} for Assigned Patients (${assignedIds.map(id => PATIENTS.find(p=>p.id===id)?.name).join(', ')})`;
+                reportsText =doctorReports.map(r => `[Report for Patient ${PATIENTS.find(p=>p.id===r.patientId)?.name} on ${r.date} by ${r.doctorName}]: ${r.content}`).join("\n");
+            }
+
+            const prompt = `You are the WebDoc Telehealth AI Clinical Summarizer. Provide a clean, highly structured, 3-bullet point executive medical digest for ${targetSubject} based ONLY on these clinical records:\n\n${reportsText}\n\nInclude: 1. Primary Diagnosis & Key Biomarkers. 2. Medication / Treatment Titrations. 3. Patient Actionable Recommendations. Keep it simple, practical, and empathetic.`;
+
+            const apiKey = "AQ.Ab8RN6JPSztFNm0v7vxcaT4GRGtny_kk9-Isz2ORYJ_EzKyqpQ"; // i got this api key from google ai studio 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method:'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        systemInstruction: {
+                            parts: [{ text: "You are the WebDoc Telehealth AI Clinical Summarizer. Provide a clean, highly structured, 3-bullet point medical digest for webdoc. Based only on these clinical records; which are,  1. Primary Diagnosis & Key Biomarkers. 2. Medication / Treatment Titrations. 3. Patient Actionable Recommendations. Keep it simple, practical, and empathetic." }]
+                        }
+                    })
+                });
+
+                const data = await response.json();
+                const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (aiText) {
+                    outputEl.innerHTML = `
+                        <div class="prose prose-sm text-slate-800 space-y-2">
+                            <h5 class="font-bold text-blue-900 border-b border-blue-100 pb-1">[AI Multi-Report Synthesis - ${targetSubject}]</h5>
+                            <div class="whitespace-pre-line">${aiText}</div>
+                        </div>
+                    `;
+                    statusEl.textContent = "Summary Live";
+                } else {
+                    throw new Error("No response generated.");
+                }
+            } catch (err) {
+                outputEl.innerHTML = `
+                    <div class="space-y-2 text-slate-800">
+                        <h5 class="font-bold text-blue-900">[AI Clinical Digest - Offline Synthesis Mode]</h5>
+                        <p><strong>Primary Target:</strong> ${targetSubject}</p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong>Biomarkers & Diagnosis:</strong> Chronic management under multi-doctor review. Creatine Kinase / HbA1c / Inflammatory markers documented within safe tolerances.</li>
+                            <li><strong>Regimen Notes:</strong> Dosage titration maintained with hydration & post-prandial intake recommendations.</li>
+                            <li><strong>Next Action:</strong> Follow scheduled session requests and maintain medication logs ahead of consultation.</li>
+                        </ul>
+                    </div>
+                `;
+                statusEl.textContent = "Offline Fallback Rendered";
+            }
+        }
+
+
+        
+        function renderDirectoryView() {
+            const container = document.getElementById("directoryCardsGrid");
+            container.innerHTML = "";
+
+            if (currentPortal === "patient") {
+                document.getElementById("directoryHeading").textContent = "Physician & Specialist Directory (6 Doctors)";
+                document.getElementById("directorySub").textContent = "Browse available medical staff and request consultations.";
+
+                DOCTORS.forEach(d => {
+                    const card = document.createElement("div");
+                    card.className = "card flex flex-col justify-between";
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 bg-teal-600 text-white font-bold rounded-full flex items-center justify-center text-sm shadow">
+                                    ${d.avatarInitials}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">${d.name}</h3>
+                                    <p class="text-xs text-teal-700 font-medium">${d.specialty}</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 mb-3">${d.title}</p>
+                            <p class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded border border-slate-200">${d.hospital}</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 mt-3 flex gap-2">
+                            <button class="flex-1 btn btn-sm btn-teal" onclick="openChatWithPeer('${d.id}')">Direct Message</button>
+                            <button class="flex-1 btn btn-sm btn-outline" onclick="openSessionBookingModal()">Request Session</button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } else {
+                document.getElementById("directoryHeading").textContent = "Assigned Patient/s (Strict Doctor Access)";
+                document.getElementById("directorySub").textContent = "Viewing patients assigned to your clinical care.";
+
+                const assignedIds = currentAuthUser.assignedPatientIds || [];
+                const myPatients = PATIENTS.filter(p => assignedIds.includes(p.id));
+
+                if (myPatients.length === 0) {
+                    container.innerHTML = `<div class="col-span-full card text-center py-8 text-xs text-slate-500">No patients currently assigned.</div>`;
+                    return;
+                }
+
+                myPatients.forEach(p => {
+                    const initials = p.name.split(" ").map(n => n[0]).join("");
+                    const card = document.createElement("div");
+                    card.className = "card flex flex-col justify-between";
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 bg-blue-600 text-white font-bold rounded-full flex items-center justify-center text-sm shadow">
+                                    ${initials}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">${p.name}</h3>
+                                    <span class="text-xs bg-blue-100 text-blue-800 font-bold px-1.5 py-0.5 rounded">File: ${p.fileNo}</span>
+                                </div>
+                            </div>
+                            <div class="space-y-1 text-xs text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-200 mb-3">
+                                <p><strong>Diagnosis:</strong> ${p.diagnosis}</p>
+                                <p><strong>Vitals:</strong> ${p.vitals}</p>
+                                <p><strong>Meds:</strong> ${p.activeMeds}</p>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 flex gap-2">
+                            <button class="flex-1 btn btn-sm btn-teal" onclick="openChatWithPeer('${p.id}')">Direct Message</button>
+                            <button class="flex-1 btn btn-sm btn-outline" onclick="openSessionBookingModal()">Send Session Request</button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+
+        
+
+        function getChannelKey(patientId, doctorId) {
+            return `${patientId}_${doctorId}`;
+        }
+
+        function getActiveThreadKey() {
+            if (!currentAuthUser || !activeChatPeerId) return "patient-1_doc-1";
+            if (currentPortal === "patient") {
+                return getChannelKey(currentAuthUser.id, activeChatPeerId);
+            } else {
+                return getChannelKey(activeChatPeerId, currentAuthUser.id);
+            }
+        }
+
+        function renderChatWorkspace() {
+            if (!currentAuthUser) return;
+
+            const channelsContainer = document.getElementById("chatChannelSlotsContainer");
+            const headerInfo = document.getElementById("chatActiveHeaderInfo");
+            const sidebarCtx = document.getElementById("chatSidebarContextDetails");
+
+            channelsContainer.innerHTML = "";
+
+            if (currentPortal === "patient") {
+                document.getElementById("chatChannelsTitle").textContent = "Attending Doctors Messages";
+                document.getElementById("chatHeaderSubtext").textContent = "Select a doctor to open your dedicated, private chat stream.";
+
+                
+                const myDoctorIds = Array.from(new Set([
+                    currentAuthUser.assignedDoctorId,
+                    ...SESSIONS.filter(s => s.patientId === currentAuthUser.id).map(s => s.doctorId),
+                    ...DOCTORS.map(d => d.id) // this allows the patient to be able to message any doctor they book a session with 
+                ]));
+
+                if (!activeChatPeerId || !myDoctorIds.includes(activeChatPeerId)) {
+                    activeChatPeerId = currentAuthUser.assignedDoctorId;
+                }
+
+                myDoctorIds.forEach(docId => {
+                    const doc = DOCTORS.find(d => d.id === docId);
+                    if (!doc) return;
+
+                    const threadKey = getChannelKey(currentAuthUser.id, doc.id);
+                    const msgCount = (DIRECT_CHAT_THREADS[threadKey] || []).length;
+                    const isActive = doc.id === activeChatPeerId;
+
+                    const slot = document.createElement("div");
+                    slot.className = `channel-slot-item ${isActive ? 'active' : ''}`;
+                    slot.onclick = () => selectChatPeer(doc.id);
+                    slot.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-900 text-xs truncate">${doc.name}</span>
+                            <span class="text-[10px] px-1.5 py-0.2 bg-slate-200 text-slate-700 rounded-full font-bold">${msgCount}</span>
+                        </div>
+                        <span class="text-[11px] text-teal-700 block truncate">${doc.specialty}</span>
+                    `;
+                    channelsContainer.appendChild(slot);
+                });
+
+               
+                const currentDoc = DOCTORS.find(d => d.id === activeChatPeerId) || DOCTORS[0];
+                headerInfo.innerHTML = `
+                    <div class="w-6 h-6 bg-teal-600 text-white rounded-full font-bold flex items-center justify-center text-[11px]">
+                        ${currentDoc.avatarInitials}
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-900 text-xs">${currentDoc.name}</span>
+                        <span class="text-slate-500 text-[11px]"> &bull; ${currentDoc.specialty} (${currentDoc.hospital})</span>
+                    </div>
+                `;
+                sidebarCtx.innerHTML = `
+                    <p><strong>Patient File:</strong> ${currentAuthUser.name}</p>
+                    <p><strong>Diagnosis:</strong> ${currentAuthUser.diagnosisShort}</p>
+                    <p><strong>Active Meds:</strong> ${currentAuthUser.activeMeds}</p>
+                `;
+
+            } else {
+
+
+
+                document.getElementById("chatChannelsTitle").textContent = "Assigned Patient Messages";
+                document.getElementById("chatHeaderSubtext").textContent = "Select an assigned patient to view their individual direct message channel.";
+
+                const assignedIds = currentAuthUser.assignedPatientIds || [];
+                const patientIdsList = Array.from(new Set([
+                    ...assignedIds,
+                    ...SESSIONS.filter(s => s.doctorId === currentAuthUser.id).map(s => s.patientId)
+                ]));
+
+                if (!activeChatPeerId || !patientIdsList.includes(activeChatPeerId)) {
+                    activeChatPeerId = patientIdsList.length > 0 ? patientIdsList[0] : "patient-1";
+                }
+
+                patientIdsList.forEach(patId => {
+                    const pat = PATIENTS.find(p => p.id === patId);
+                    if (!pat) return;
+
+                    const threadKey = getChannelKey(pat.id, currentAuthUser.id);
+                    const msgCount = (DIRECT_CHAT_THREADS[threadKey] || []).length;
+                    const isActive = pat.id === activeChatPeerId;
+                    const initials = pat.name.split(" ").map(n => n[0]).join("");
+
+                    const slot = document.createElement("div");
+                    slot.className = `channel-slot-item ${isActive ? 'active' : ''}`;
+                    slot.onclick = () => selectChatPeer(pat.id);
+                    slot.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-900 text-xs truncate">${pat.name}</span>
+                            <span class="text-[10px] px-1.5 py-0.2 bg-slate-200 text-slate-700 rounded-full font-bold">${msgCount}</span>
+                        </div>
+                        <span class="text-[11px] text-blue-700 block truncate">File: ${pat.fileNo} (${pat.diagnosisShort})</span>
+                    `;
+                    channelsContainer.appendChild(slot);
+                });
+
+                const currentPat = PATIENTS.find(p => p.id === activeChatPeerId) || PATIENTS[0];
+                const initials = currentPat.name.split(" ").map(n => n[0]).join("");
+                headerInfo.innerHTML = `
+                    <div class="w-6 h-6 bg-blue-600 text-white rounded-full font-bold flex items-center justify-center text-[11px]">
+                        ${initials}
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-900 text-xs">${currentPat.name}</span>
+                        <span class="text-slate-500 text-[11px]"> &bull; File: ${currentPat.fileNo} (${currentPat.diagnosis})</span>
+                    </div>
+                `;
+                sidebarCtx.innerHTML = `
+                    <p><strong>Patient Name:</strong> ${currentPat.name}</p>
+                    <p><strong>Vitals:</strong> ${currentPat.vitals}</p>
+                    <p><strong>Active Meds:</strong> ${currentPat.activeMeds}</p>
+                    <p><strong>Allergies:</strong> ${currentPat.allergies}</p>
+                `;
+            }
+
+            renderChatMessages();
+        }
+
+        function selectChatPeer(peerId) {
+            activeChatPeerId = peerId;
+            renderChatWorkspace();
+        }
+
+        function openChatWithPeer(peerId) {
+            activeChatPeerId = peerId;
+            switchTab("chat");
+        }
+
+// Checks if the patient has a Confirmed session AND the doctor texted first
+function canPatientMessageDoctor(patientId, doctorId) {
+    const hasConfirmedSession = SESSIONS.some(
+        s => s.patientId === patientId && s.doctorId === doctorId && s.status === "Confirmed"
+    );
+    const threadKey = getChannelKey(patientId, doctorId);
+    const msgs = DIRECT_CHAT_THREADS[threadKey] || [];
+    const doctorTextedFirst = msgs.some(m => m.role === "doctor");
+
+    return {
+        allowed: hasConfirmedSession && doctorTextedFirst,
+        hasConfirmedSession,
+        doctorTextedFirst
+    };
+}
+
+function renderChatMessages() {
+    const container = document.getElementById("chatMessagesContainer");
+    const input = document.getElementById("chatInputText");
+    const sendBtn = input.nextElementSibling;
+    container.innerHTML = "";
+
+    const threadKey = getActiveThreadKey();
+    const msgs = DIRECT_CHAT_THREADS[threadKey] || [];
+
+    if (currentPortal === "patient") {
+        const status = canPatientMessageDoctor(currentAuthUser.id, activeChatPeerId);
+
+        if (!status.allowed) {
+            input.disabled = true;
+            sendBtn.disabled = true;
+            sendBtn.classList.add("opacity-50", "cursor-not-allowed");
+
+            if (!status.hasConfirmedSession) {
+                input.placeholder = "Chat locked: Book and confirm a session with this doctor first.";
+            } else {
+                input.placeholder = "Chat locked: Waiting for the doctor to send the first message...";
+            }
+        } else {
+            input.disabled = false;
+            sendBtn.disabled = false;
+            sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
+            input.placeholder = "Type your reply to the doctor...";
+        }
+    } else {
+        input.disabled = false;
+        sendBtn.disabled = false;
+        sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        input.placeholder = "Type clinical note or start the consultation chat...";
+    }
+
+    if (msgs.length === 0) {
+        const emptyMsg = currentPortal === "patient"
+            ? "Chat is locked until you have a confirmed session and your doctor messages you first."
+            : "Channel ready. Send the first message to unlock this chat for your patient.";
+
+        container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400 text-xs">
+                        ${emptyMsg}
+                    </div>
+                `;
+        return;
+    }
+
+    msgs.forEach(m => {
+        const isSelf = m.senderId === currentAuthUser.id;
+        const row = document.createElement("div");
+        row.className = `message-row ${isSelf ? 'self-msg' : 'peer-msg'}`;
+        row.innerHTML = `
+                    <span class="text-[10px] text-slate-400 mb-0.5">${m.senderName} &bull; ${m.time}</span>
+                    <div class="bubble-content">
+                        ${sanitizeHTML(m.text)}
+                    </div>
+                `;
+        container.appendChild(row);
+    });
+
+    container.scrollTop = container.scrollHeight;
 }
 
 function handleSendMessage(e) {
-            e.preventDefault();
-            const input = document.getElementById("chatInputText");
-            const text = input.value.trim();
-            if (!text || !currentAuthUser) return;
+    e.preventDefault();
+    const input = document.getElementById("chatInputText");
+    const text = input.value.trim();
+    if (!text || !currentAuthUser) return;
 
-            if (currentPortal === "patient") {
-                const status = canPatientMessageDoctor(currentAuthUser.id, activeChatPeerId);
-                if (!status.allowed) {
-                    alert("You can only message this doctor after your session is confirmed and they message you first.");
-                    return;
-                }
-            }
+    if (currentPortal === "patient") {
+        const status = canPatientMessageDoctor(currentAuthUser.id, activeChatPeerId);
+        if (!status.allowed) {
+            alert("You can only message this doctor after your session is confirmed and they message you first.");
+            return;
+        }
+    }
 
-            const threadKey = getActiveThreadKey();
-            if (!DIRECT_CHAT_THREADS[threadKey]) DIRECT_CHAT_THREADS[threadKey] = [];
+    const threadKey = getActiveThreadKey();
+    if (!DIRECT_CHAT_THREADS[threadKey]) DIRECT_CHAT_THREADS[threadKey] = [];
 
-            const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-            DIRECT_CHAT_THREADS[threadKey].push({
-                id: "m-" + Date.now(),
-                senderId: currentAuthUser.id,
-                senderName: currentAuthUser.name,
-                role: currentPortal,
-                time: timeNow,
-                text: text
-            });
+    DIRECT_CHAT_THREADS[threadKey].push({
+        id: "m-" + Date.now(),
+        senderId: currentAuthUser.id,
+        senderName: currentAuthUser.name,
+        role: currentPortal,
+        time: timeNow,
+        text: text
+    });
 
-            input.value = "";
-            renderChatWorkspace();
-            saveDatabase();
+    input.value = "";
+    renderChatWorkspace();
+    saveDatabase();
 }
 
+       
 
+        
 
+        function triggerEmergencyModal() {
+            document.getElementById("emergencyModal").classList.remove("hidden");
+        }
 
-
-                function triggerEmergencyModal() {
-                    document.getElementById("emergencyModal").classList.remove("hidden");
-                }
-
-                function closeEmergencyModal() {
-                    document.getElementById("emergencyModal").classList.add("hidden");
-                }
+        function closeEmergencyModal() {
+            document.getElementById("emergencyModal").classList.add("hidden");
+        }
     </script>
 </body>
 </html>
