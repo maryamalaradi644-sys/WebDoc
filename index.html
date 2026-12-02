@@ -93,7 +93,7 @@
         .app-container {
             display: flex;
             flex: 1;
-            overflow: hidden;
+            position: relative;
         }
 
         .sidebar {
@@ -104,19 +104,26 @@
             flex-direction: column;
             padding: 1.25rem 0.85rem;
             flex-shrink: 0;
+        }
 
-            @media (max-width: 768px) {
-                .app-container {
-                    flex-direction: column;
-                }
+            .sidebar.sidebar-closed {
+                display: none !important;
+            }
 
-                .sidebar {
-                    width: 100%;
-                    border-right: none;
-                    border-bottom: 1px solid var(--border-color);
-                }
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                position: relative;
+                z-index: 40;
             }
         }
+        
 
         .nav-item {
             display: flex;
@@ -291,7 +298,7 @@
     <div class="app-container">
 
       
-        <aside class="sidebar hidden" id="appSidebar">
+        <aside class="sidebar sidebar-closed" id="appSidebar">
 
             <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl mb-5" id="sidebarProfileCard">
 
@@ -1201,7 +1208,7 @@ async function loadEncryptedDatabase() {
 
 function showLoginView() {
 
-    document.getElementById("appSidebar").classList.add("hidden");
+    document.getElementById("appSidebar").classList.add("sidebar-closed");
             document.getElementById("loginView").classList.remove("hidden");
             document.getElementById("authenticatedAppViews").classList.add("hidden");
             document.getElementById("sidebarProfileCard").innerHTML = `
@@ -1317,9 +1324,9 @@ function onLoginSuccess() {
     document.getElementById("authenticatedAppViews").classList.remove("hidden");
     document.getElementById("sidebarToggleBtn").classList.remove("hidden");
     if (window.innerWidth > 768) {
-        document.getElementById("appSidebar").classList.remove("hidden");
+        document.getElementById("appSidebar").classList.remove("sidebar-closed");
     } else {
-        document.getElementById("appSidebar").classList.add("hidden");
+        document.getElementById("appSidebar").classList.add("sidebar-closed");
     }
             renderAuthHeader();
             renderSidebarProfile();
@@ -1331,7 +1338,7 @@ function onLoginSuccess() {
             renderChatWorkspace();
 }
 function toggleSidebar() {
-    document.getElementById("appSidebar").classList.toggle("hidden");
+    document.getElementById("appSidebar").classList.toggle("sidebar-closed");
 }
 
 function logout() {
@@ -1391,7 +1398,7 @@ function renderSidebarProfile() {
                     item.classList.remove("active");
                 }
                 if (window.innerWidth <= 768) {
-                    document.getElementById("appSidebar").classList.add("hidden");
+                    document.getElementById("appSidebar").classList.add("sidebar-closed");
                 }
             });
 
